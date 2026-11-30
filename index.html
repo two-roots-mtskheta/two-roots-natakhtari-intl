@@ -4,28 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Two Roots — მცხეთა, ნატახტარი | განახლების პროცესში</title>
-  <meta name="description" content="Two Roots Natakhtari — cafe, 6-room hotel, pet shop & commercial space for rent in Mtskheta, Natakhtari, opposite Lukoil gas station. Renovation in progress — opening soon." />
-  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <meta name="description" content="Two Roots Natakhtari — cafe, 6-room hotel, pet & fishing shop and commercial space for rent in Mtskheta, Natakhtari, opposite Lukoil gas station." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f4ef;
+      --bg: #f5f2eb;
       --surface: #ffffff;
-      --surface-soft: #efeae0;
-      --ink: #1c1d1a;
-      --muted: #5c5f58;
-      --accent: #2f5233;
-      --accent-2: #9c5a2b;
-      --whatsapp: #1d7a46;
-      --border: rgba(28, 29, 26, 0.12);
-      --radius: 18px;
-      --shadow: 0 14px 36px rgba(24, 26, 20, 0.08);
+      --surface-soft: #ece6da;
+      --ink: #1a1c18;
+      --muted: #595e54;
+      --accent: #274c35;
+      --accent-dark: #1b3625;
+      --accent-2: #a35a2a;
+      --whatsapp: #1b7a43;
+      --border: rgba(26, 28, 24, 0.11);
+      --radius: 20px;
+      --shadow: 0 16px 40px rgba(20, 24, 18, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -39,15 +39,15 @@
       font-family: 'Noto Sans Arabic', 'Noto Sans Georgian', sans-serif;
     }
 
-    .container { width: min(1160px, 92%); margin: 0 auto; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
 
     /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(12px);
-      background: rgba(246, 244, 239, 0.88);
+      backdrop-filter: blur(14px);
+      background: rgba(245, 242, 235, 0.9);
       border-bottom: 1px solid var(--border);
     }
 
@@ -68,22 +68,20 @@
     }
 
     .brand-logo {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent);
-      box-shadow: 0 4px 12px rgba(24, 26, 20, 0.15);
+      background: #1b3625;
       flex-shrink: 0;
-      background: #1f3d33;
     }
 
     .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 0.8rem; color: var(--muted); }
+    .brand-title { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
 
     nav { display: flex; align-items: center; gap: 22px; }
-
     nav a {
       text-decoration: none;
       color: var(--ink);
@@ -92,7 +90,6 @@
       opacity: 0.85;
       transition: opacity 0.2s, color 0.2s;
     }
-
     nav a:hover { opacity: 1; color: var(--accent); }
 
     .lang-switch {
@@ -111,78 +108,73 @@
       font-family: inherit;
       font-size: 0.8rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.2s, color 0.2s;
     }
-
     .lang-btn.active { background: var(--accent); color: #fff; }
 
     /* Hero */
-    .hero { padding: 40px 0 56px; }
+    .hero { padding: 34px 0 48px; }
 
     .hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 26px;
       overflow: hidden;
       box-shadow: var(--shadow);
     }
 
     .hero-media {
       position: relative;
-      min-height: 260px;
-      max-height: 520px;
+      min-height: 280px;
+      max-height: 540px;
       overflow: hidden;
-      background: #222;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #1b221d;
     }
 
     .hero-media img {
       width: 100%;
-      height: 100%;
-      max-height: 520px;
+      height: 520px;
       object-fit: cover;
       display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(16, 20, 17, 0.65), transparent 55%);
+      pointer-events: none;
     }
 
     .hero-badge {
       position: absolute;
       left: 20px;
       bottom: 20px;
-      background: rgba(28, 29, 26, 0.86);
+      z-index: 2;
+      background: rgba(20, 24, 20, 0.85);
       color: #fff;
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      backdrop-filter: blur(6px);
+      font-size: 0.84rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.14);
     }
 
     html[dir="rtl"] .hero-badge { left: auto; right: 20px; }
 
-    .img-fallback-note {
-      display: none;
-      color: #fff;
-      text-align: center;
-      padding: 28px 20px;
-      max-width: 560px;
-      font-size: 0.92rem;
-    }
-
     .hero-content {
       padding: 32px;
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 28px;
       align-items: center;
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
@@ -190,8 +182,8 @@
       margin-bottom: 10px;
     }
 
-    h1 { font-size: clamp(1.7rem, 3.2vw, 2.45rem); line-height: 1.25; margin-bottom: 14px; }
-    .hero-desc { color: var(--muted); font-size: 1rem; }
+    h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.24; margin-bottom: 14px; }
+    .hero-desc { color: var(--muted); font-size: 0.98rem; }
 
     .hero-actions {
       display: flex;
@@ -199,7 +191,6 @@
       gap: 12px;
       justify-content: flex-end;
     }
-
     html[dir="rtl"] .hero-actions { justify-content: flex-start; }
 
     .btn {
@@ -210,21 +201,152 @@
       text-decoration: none;
       font-family: inherit;
       font-weight: 600;
-      font-size: 0.95rem;
-      padding: 12px 20px;
-      border-radius: 12px;
+      font-size: 0.94rem;
+      padding: 12px 18px;
+      border-radius: 13px;
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
     }
-
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
     .btn-whatsapp { background: var(--whatsapp); color: #fff; }
     .btn-whatsapp:hover { opacity: 0.94; }
     .btn-secondary { background: var(--surface-soft); color: var(--ink); border-color: var(--border); }
 
-    /* Floating WhatsApp button */
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head { margin-bottom: 26px; }
+    .section-head h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); margin-bottom: 8px; }
+    .section-head p { color: var(--muted); max-width: 760px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(20, 24, 18, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-soft);
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--accent);
+    }
+    .tag.rent { background: rgba(163, 90, 42, 0.14); color: var(--accent-2); }
+    .card h3 { font-size: 1.12rem; }
+    .card p { color: var(--muted); font-size: 0.91rem; }
+
+    /* Gallery */
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(20, 24, 18, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      display: block;
+    }
+
+    .gallery-card img.logo-fit {
+      object-fit: contain;
+      background: #1b3625;
+      padding: 12px;
+    }
+
+    .gallery-card figcaption { font-size: 0.88rem; color: var(--muted); text-align: center; }
+
+    /* Split Info & Form */
+    .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(20, 24, 18, 0.05);
+    }
+
+    .info-list { list-style: none; display: grid; gap: 14px; margin-top: 18px; }
+    .info-list li { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .info-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .info-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .info-value { font-weight: 600; font-size: 0.96rem; }
+
+    .inline-wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--whatsapp);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .inline-wa-link:hover { text-decoration: underline; }
+
+    .form-grid { display: grid; gap: 14px; margin-top: 16px; }
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(39, 76, 53, 0.25);
+      border-color: var(--accent);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .form-actions .btn { flex: 1 1 200px; }
+    .form-status { font-size: 0.88rem; color: var(--accent); min-height: 22px; font-weight: 500; }
+
+    /* Floating WhatsApp */
     .wa-float {
       position: fixed;
       bottom: 22px;
@@ -238,141 +360,21 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 26px rgba(29, 122, 70, 0.45);
+      box-shadow: 0 12px 28px rgba(27, 122, 67, 0.42);
       text-decoration: none;
       transition: transform 0.2s ease;
     }
-
-    .wa-float:hover { transform: scale(1.08); }
+    .wa-float:hover { transform: scale(1.07); }
     .wa-float svg { width: 28px; height: 28px; }
-
-    /* Gallery */
-    .gallery-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: 0 6px 20px rgba(24, 26, 20, 0.04);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .gallery-card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      display: block;
-    }
-
-    .gallery-card img.tall {
-      height: 260px;
-      object-fit: contain;
-      background: #1f3d33;
-    }
-
-    .gallery-card figcaption { font-size: 0.86rem; color: var(--muted); text-align: center; }
-
-    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .form-actions .btn { flex: 1 1 200px; }
-
-    /* Sections */
-    section { padding: 52px 0; }
-    .section-head { margin-bottom: 26px; }
-    .section-head h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); margin-bottom: 8px; }
-    .section-head p { color: var(--muted); max-width: 740px; }
-
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 6px 20px rgba(24, 26, 20, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .tag {
-      align-self: flex-start;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--accent);
-    }
-
-    .tag.rent { background: rgba(156, 90, 43, 0.14); color: var(--accent-2); }
-    .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
-
-    /* Split Info & Form */
-    .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-
-    .info-list { list-style: none; display: grid; gap: 14px; margin-top: 16px; }
-    .info-list li { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .info-list li:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .info-label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .info-value { font-weight: 600; font-size: 0.98rem; }
-
-    .inline-wa-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--whatsapp);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .inline-wa-link:hover { text-decoration: underline; }
-
-    .form-grid { display: grid; gap: 14px; margin-top: 14px; }
-
-    input, select, textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--ink);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-    }
-
-    textarea { min-height: 105px; resize: vertical; }
-    .form-status { font-size: 0.88rem; color: var(--accent); min-height: 22px; }
 
     /* Footer */
     footer {
-      margin-top: 32px;
+      margin-top: 28px;
       padding: 28px 0 96px;
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.9rem;
     }
-
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
@@ -380,21 +382,21 @@
       align-items: center;
       gap: 14px;
     }
-
     .footer-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 
     @media (max-width: 980px) {
       .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
       .hero-content, .split { grid-template-columns: 1fr; }
       .hero-actions { justify-content: flex-start; }
+      .hero-media img { height: 360px; }
     }
 
     @media (max-width: 680px) {
       nav { display: none; }
       .brand-sub { display: none; }
       .grid-4, .grid-3 { grid-template-columns: 1fr; }
-      .hero-content, .panel, .card { padding: 20px; }
-      .gallery-card img.tall { height: 220px; }
+      .hero-content, .panel, .card-body { padding: 20px; }
+      .hero-media img { height: 260px; }
     }
   </style>
 </head>
@@ -402,7 +404,7 @@
   <header>
     <div class="container nav-wrap">
       <a href="#" class="brand">
-        <img class="brand-logo" id="brandLogo" src="images/logo.jpg" alt="Two Roots logo" />
+        <img class="brand-logo" src="logo.jpg" alt="Two Roots logo" />
         <span class="brand-text">
           <span class="brand-title" data-i18n="brandTitle">Two Roots</span>
           <span class="brand-sub" data-i18n="brandSub">მცხეთა, ნატახტარი • ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ</span>
@@ -412,7 +414,7 @@
       <nav>
         <a href="#spaces" data-i18n="navSpaces">სივრცეები</a>
         <a href="#partnerships" data-i18n="navPartners">პარტნიორობა და ინვესტიცია</a>
-        <a href="#gallery" data-i18n="navStatus">სტატუსი</a>
+        <a href="#gallery" data-i18n="navGallery">გალერეა</a>
         <a href="#contact" data-i18n="navContact">კონტაქტი</a>
       </nav>
 
@@ -430,14 +432,8 @@
       <div class="container">
         <div class="hero-card">
           <div class="hero-media">
-            <img
-              id="heroPhoto"
-              src="images/exterior.jpg"
-              alt="Two Roots მცხეთა, ნატახტარი"
-            />
-            <div class="img-fallback-note" id="imgFallbackNote">
-              ფოტო ვერ ჩაიტვირთა. ატვირთეთ სურათი რეპოზიტორიუმის მთავარ დირექტორიაში სახელით <strong>exterior.jpg</strong> (ან images/exterior.jpg).
-            </div>
+            <img src="exterior.jpg" alt="Two Roots Natakhtari cafe, hotel and shop" />
+            <div class="hero-overlay"></div>
             <div class="hero-badge" data-i18n="heroBadge">მიმდინარეობს განახლება / რეკონსტრუქცია • მალე შევხვდებით</div>
           </div>
 
@@ -452,15 +448,11 @@
 
             <div class="hero-actions">
               <a
-                href="https://wa.me/995599426782?text=%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AF%E1%83%9D%E1%83%91%E1%83%90%2C%20Two%20Roots%20%E1%83%9C%E1%83%90%E1%83%A2%E1%83%90%E1%83%AE%E1%83%A2%E1%83%90%E1%83%A0%E1%83%98%E1%83%A1%20%E1%83%A8%E1%83%94%E1%83%A1%E1%83%90%E1%83%AE%E1%83%94%E1%83%91%20%E1%83%92%E1%83%A1%E1%83%A3%E1%83%A0%E1%83%97%20%E1%83%93%E1%83%90%E1%83%99%E1%83%90%E1%83%95%E1%83%A8%E1%83%98%E1%83%A0%E1%83%94%E1%83%91%E1%83%90."
+                href="https://wa.me/995599426782?text=Hello%20Two%20Roots%20Natakhtari%2C%20I%20would%20like%20to%20connect."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-whatsapp"
-                aria-label="WhatsApp +995 599 426 782"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.78 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.86 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
-                </svg>
                 <span data-i18n="ctaWhatsapp">WhatsApp • +995 599 426 782</span>
               </a>
               <a href="#contact" class="btn btn-primary" data-i18n="ctaContact">დაგვიკავშირდით</a>
@@ -482,8 +474,8 @@
 
         <div class="grid-4">
           <article class="card">
-            <div>
-              <img class="card-img" src="images/coffee.jpg" alt="Cafe Two Roots — coffee" />
+            <img class="card-thumb" src="coffee.jpg" alt="Cafe Two Roots coffee" />
+            <div class="card-body">
               <span class="tag" data-i18n="tagCafe">კაფე • ფილიალი</span>
               <h3 data-i18n="cafeTitle">კაფე Two Roots</h3>
               <p data-i18n="cafeDesc">მცხეთის Two Roots კაფის ფილიალი განახლებულ სივრცეში — ყავა, გამომცხვარი ნაწარმი და მყუდრო გარემო.</p>
@@ -491,7 +483,8 @@
           </article>
 
           <article class="card">
-            <div>
+            <img class="card-thumb" src="exterior.jpg" alt="Two Roots 6-room hotel" />
+            <div class="card-body">
               <span class="tag" data-i18n="tagHotel">ეზოში • 6 ნომერი</span>
               <h3 data-i18n="hotelTitle">6-ნომრიანი სასტუმრო</h3>
               <p data-i18n="hotelDesc">შიგნით ეზოში განთავსებული 6-ნომრიანი სასტუმრო მშვიდი დასვენებისა და განთავსებისთვის.</p>
@@ -499,7 +492,8 @@
           </article>
 
           <article class="card">
-            <div>
+            <img class="card-thumb" src="exterior.jpg" alt="Pet and fishing shop" />
+            <div class="card-body">
               <span class="tag" data-i18n="tagPet">მაღაზია</span>
               <h3 data-i18n="petTitle">ცხოველების მაღაზია</h3>
               <p data-i18n="petDesc">ცხოველების მაღაზია საკვებით, აქსესუარებითა და საჭირო პროდუქციით.</p>
@@ -507,7 +501,8 @@
           </article>
 
           <article class="card">
-            <div>
+            <img class="card-thumb" src="exterior.jpg" alt="Commercial space for rent" />
+            <div class="card-body">
               <span class="tag rent" data-i18n="tagRent">ქირავდება</span>
               <h3 data-i18n="rentTitle">გასაქირავებელი მაღაზია</h3>
               <p data-i18n="rentDesc">ერთი გასაქირავებელი მაღაზია კომერციული საქმიანობის ან სერვისის განსათავსებლად.</p>
@@ -526,7 +521,7 @@
 
         <div class="grid-3">
           <article class="card">
-            <div>
+            <div class="card-body">
               <span class="tag" data-i18n="tagCollab">თანამშრომლობა</span>
               <h3 data-i18n="collabTitle">ბრენდები და სერვისები</h3>
               <p data-i18n="collabDesc">ღია ვართ ლოკალურ და საერთაშორისო მიმწოდებლებთან, კვების, სტუმარმასპინძლობისა და სხვა სერვისების გუნდებთან თანამშრომლობისთვის.</p>
@@ -534,7 +529,7 @@
           </article>
 
           <article class="card">
-            <div>
+            <div class="card-body">
               <span class="tag" data-i18n="tagPartner">პარტნიორობა</span>
               <h3 data-i18n="partnerTitle">სტრატეგიული და ოპერაციული პარტნიორობა</h3>
               <p data-i18n="partnerDesc">ერთობლივი პროექტები და მიმართულებების განვითარება მზარდ ტრასისპირა და რეგიონულ ლოკაციაზე.</p>
@@ -542,7 +537,7 @@
           </article>
 
           <article class="card">
-            <div>
+            <div class="card-body">
               <span class="tag rent" data-i18n="tagInvest">ინვესტორები</span>
               <h3 data-i18n="investTitle">ინვესტიცია და განვითარება</h3>
               <p data-i18n="investDesc">მივესალმებით ინვესტორებს, რომლებიც ხედავენ Two Roots-ის პოტენციალს ნატახტარში — 6-ნომრიანი სასტუმროს, კაფისა და კომერციული ზონების განვითარებაში.</p>
@@ -557,21 +552,21 @@
         <div class="section-head">
           <span class="eyebrow" data-i18n="galleryEyebrow">ფოტო გალერეა</span>
           <h2 data-i18n="galleryTitle">როგორ გამოიყურება ობიექტი</h2>
-          <p data-i18n="gallerySub">აქ არის ობიექტის ამჟამინდელი იერსახე, ჩვენი ლოგო და ყავის განწყობა, რომელსაც მალე გაგეცნობით.</p>
+          <p data-i18n="gallerySub">ობიექტის ვიზუალი, ბრენდის ლოგო და კაფეს ატმოსფერო ნატახტარში.</p>
         </div>
 
         <div class="grid-3">
           <figure class="gallery-card">
-            <img src="images/exterior.jpg" alt="Two Roots Natakhtari exterior" />
-            <figcaption data-i18n="capExterior">ობიექტის ხედი — კაფე, ეზო და HOTEL-ის შესასვლელი</figcaption>
+            <img src="exterior.jpg" alt="Two Roots Natakhtari exterior" />
+            <figcaption data-i18n="capExterior">ობიექტის ხედი — კაფე, სასტუმრო, მაღაზია და გასაქირავებელი სივრცე</figcaption>
           </figure>
           <figure class="gallery-card">
-            <img class="tall" src="images/logo.jpg" alt="Two Roots logo" />
+            <img class="logo-fit" src="logo.jpg" alt="Two Roots logo" />
             <figcaption data-i18n="capLogo">Two Roots — ორი ფესვი, ერთი ხე</figcaption>
           </figure>
           <figure class="gallery-card">
-            <img src="images/coffee.jpg" alt="Fresh coffee at Two Roots" />
-            <figcaption data-i18n="capCoffee">ახალდამზადებული ყავა და გამომცხვარი ნაწარმი</figcaption>
+            <img src="coffee.jpg" alt="Fresh coffee at Two Roots" />
+            <figcaption data-i18n="capCoffee">ახალდამზადებული ყავა და დესერტი</figcaption>
           </figure>
         </div>
       </div>
@@ -605,7 +600,7 @@
             </li>
             <li>
               <span class="info-label" data-i18n="labelMain">მცხეთის ობიექტი</span>
-              <span class="info-value"><a href="https://two-roots-mtskheta.github.io/" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Two Roots მცხეთა (two-roots-mtskheta.github.io)</a></span>
+              <span class="info-value"><a href="https://two-roots-mtskheta.github.io/" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Two Roots მცხეთა</a></span>
             </li>
             <li>
               <span class="info-label" data-i18n="labelEmail">ელ-ფოსტა</span>
@@ -625,11 +620,11 @@
             <input type="text" id="nameInput" required placeholder="თქვენი სახელი / Your Name" />
             <input type="email" id="emailInput" placeholder="თქვენი იმეილი / Your Email" />
             <select id="topicInput">
-              <option value="Collaboration / თანამშრომლობა" data-i18n="optCollab">თანამშრომლობა</option>
-              <option value="Partnership / პარტნიორობა" data-i18n="optPartner">პარტნიორობა</option>
-              <option value="Investment / ინვესტორები" data-i18n="optInvest">ინვესტორები / ინვესტიცია</option>
-              <option value="Shop For Rent / გასაქირავებელი მაღაზია" data-i18n="optRent">გასაქირავებელი მაღაზია</option>
-              <option value="Cafe & Hotel / კაფე და სასტუმრო" data-i18n="optCafeHotel">კაფე Two Roots / 6-ნომრიანი სასტუმრო</option>
+              <option value="Collaboration" data-i18n="optCollab">თანამშრომლობა</option>
+              <option value="Partnership" data-i18n="optPartner">პარტნიორობა</option>
+              <option value="Investment" data-i18n="optInvest">ინვესტორები / ინვესტიცია</option>
+              <option value="Shop For Rent" data-i18n="optRent">გასაქირავებელი მაღაზია</option>
+              <option value="Cafe & Hotel" data-i18n="optCafeHotel">კაფე Two Roots / 6-ნომრიანი სასტუმრო</option>
             </select>
             <textarea id="messageInput" required placeholder="შეტყობინება / Message"></textarea>
             <div class="form-actions">
@@ -655,7 +650,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div data-i18n="footerCopy">© Two Roots • მცხეთა, ნატახტარი — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ • მალე შევხვდებით</div>
+      <div data-i18n="footerCopy">© Two Roots • მცხეთა, ნატახტარი — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ</div>
       <div class="footer-contacts">
         <a href="https://wa.me/995599426782" target="_blank" rel="noopener noreferrer" class="inline-wa-link">
           WhatsApp: +995 599 426 782
@@ -669,40 +664,13 @@
     const WHATSAPP_NUMBER = "995599426782";
     const EMAIL = "tworoots.mtskheta@gmail.com";
 
-    const heroPhoto = document.getElementById("heroPhoto");
-    const imgFallbackNote = document.getElementById("imgFallbackNote");
-    const photoCandidates = [
-      "images/exterior.jpg",
-      "exterior.jpg",
-      "exterior.jpeg",
-      "Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg",
-      "1000034536.jpg",
-      "1000034535.jpg"
-    ];
-    let candidateIdx = 0;
-
-    heroPhoto.addEventListener("load", () => {
-      heroPhoto.style.display = "block";
-      imgFallbackNote.style.display = "none";
-    });
-
-    heroPhoto.addEventListener("error", () => {
-      candidateIdx += 1;
-      if (candidateIdx < photoCandidates.length) {
-        heroPhoto.src = photoCandidates[candidateIdx];
-      } else {
-        heroPhoto.style.display = "none";
-        imgFallbackNote.style.display = "block";
-      }
-    });
-
     const translations = {
       ka: {
         brandTitle: "Two Roots",
         brandSub: "მცხეთა, ნატახტარი • ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ",
         navSpaces: "სივრცეები",
         navPartners: "პარტნიორობა და ინვესტიცია",
-        navStatus: "სტატუსი",
+        navGallery: "გალერეა",
         navContact: "კონტაქტი",
         heroBadge: "მიმდინარეობს განახლება / რეკონსტრუქცია • მალე შევხვდებით",
         eyebrow: "TWO ROOTS • მცხეთა, ნატახტარი",
@@ -738,10 +706,10 @@
         investDesc: "მივესალმებით ინვესტორებს, რომლებიც ხედავენ Two Roots-ის პოტენციალს ნატახტარში — 6-ნომრიანი სასტუმროს, კაფისა და კომერციული ზონების განვითარებაში.",
         galleryEyebrow: "ფოტო გალერეა",
         galleryTitle: "როგორ გამოიყურება ობიექტი",
-        gallerySub: "აქ არის ობიექტის ამჟამინდელი იერსახე, ჩვენი ლოგო და ყავის განწყობა, რომელსაც მალე გაგეცნობით.",
-        capExterior: "ობიექტის ხედი — კაფე, ეზო და HOTEL-ის შესასვლელი",
+        gallerySub: "ობიექტის ვიზუალი, ბრენდის ლოგო და კაფეს ატმოსფერო ნატახტარში.",
+        capExterior: "ობიექტის ხედი — კაფე, სასტუმრო, მაღაზია და გასაქირავებელი სივრცე",
         capLogo: "Two Roots — ორი ფესვი, ერთი ხე",
-        capCoffee: "ახალდამზადებული ყავა და გამომცხვარი ნაწარმი",
+        capCoffee: "ახალდამზადებული ყავა და დესერტი",
         aboutEyebrow: "სტატუსი და მდებარეობა",
         aboutTitle: "მალე შევხვდებით განახლებულ გარემოში",
         aboutText: "ობიექტზე მიმდინარეობს რეკონსტრუქცია და განახლება, რათა სტუმრებს დახვდეს გამართული, თანამედროვე და მყუდრო გარემო Two Roots-ის ხელწერით.",
@@ -763,11 +731,11 @@
         optCafeHotel: "კაფე Two Roots / 6-ნომრიანი სასტუმრო",
         btnWhatsapp: "WhatsApp-ით გაგზავნა",
         btnSend: "იმეილის გაგზავნა",
-        footerCopy: "© Two Roots • მცხეთა, ნატახტარი — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ • მალე შევხვდებით",
+        footerCopy: "© Two Roots • მცხეთა, ნატახტარი — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ",
         namePh: "თქვენი სახელი",
         emailPh: "თქვენი ელ-ფოსტა (არასავალდებულო)",
         msgPh: "დაწერეთ თქვენი შეტყობინება ან წინადადება...",
-        mailOpened: "იხსნება თქვენი საფოსტო პროგრამა მისამართზე: tworoots.mtskheta@gmail.com",
+        mailOpened: "იხსნება საფოსტო პროგრამა: tworoots.mtskheta@gmail.com",
         waOpened: "იხსნება WhatsApp ნომერზე: +995 599 426 782",
         fillRequired: "გთხოვთ შეავსოთ სახელი და შეტყობინების ველი."
       },
@@ -776,233 +744,241 @@
         brandSub: "Mtskheta, Natakhtari • Opposite Lukoil Gas Station",
         navSpaces: "Spaces",
         navPartners: "Partnerships & Investment",
-        navStatus: "Status",
+        navGallery: "Gallery",
         navContact: "Contact",
-        heroBadge: "Under Renovation / Reconstruction • Opening Soon",
+        heroBadge: "Renovation in progress • Opening soon",
         eyebrow: "TWO ROOTS • MTSKHETA, NATAKHTARI",
-        heroTitle: "Two Roots — Currently Under Renovation & Reconstruction",
-        heroDesc: "Located in Mtskheta, Natakhtari — directly opposite the Lukoil gas station. The property is currently undergoing renovation and reconstruction. We will meet soon in a refreshed space — and we are open to collaboration, partnerships, and investors.",
+        heroTitle: "Two Roots — Currently Under Renovation",
+        heroDesc: "Located in Natakhtari, Mtskheta, opposite the Lukoil gas station. We are currently renovating and updating the space — opening soon in a refreshed setting, and open to collaboration, partnerships, and investors.",
         ctaWhatsapp: "WhatsApp • +995 599 426 782",
-        ctaContact: "Get in Touch",
+        ctaContact: "Contact Us",
         ctaMtskheta: "Two Roots Mtskheta",
-        spacesTitle: "What Is Taking Shape on Site",
-        spacesSub: "Bringing the Two Roots cafe experience from Mtskheta to Natakhtari alongside a 6-room courtyard hotel, a pet shop, and a commercial shop for rent.",
-        tagCafe: "CAFE • BRANCH",
+        spacesTitle: "What Is Coming to Natakhtari",
+        spacesSub: "Bringing the Two Roots cafe experience together with a 6-room courtyard hotel, pet & fishing shop, and a commercial space for rent.",
+        tagCafe: "Cafe • Branch",
         cafeTitle: "Cafe Two Roots",
-        cafeDesc: "Branch of the Two Roots cafe from Mtskheta in a refreshed setting — coffee, baked goods, and a warm atmosphere.",
-        tagHotel: "COURTYARD • 6 ROOMS",
+        cafeDesc: "A new branch of Two Roots cafe — specialty coffee, fresh pastries, and a welcoming atmosphere.",
+        tagHotel: "Courtyard • 6 Rooms",
         hotelTitle: "6-Room Hotel",
-        hotelDesc: "A 6-room hotel inside the courtyard designed for comfortable stays.",
-        tagPet: "SHOP",
-        petTitle: "Pet Shop",
-        petDesc: "Pet shop with food, accessories, and everyday pet essentials.",
-        tagRent: "FOR RENT",
-        rentTitle: "Shop For Rent",
-        rentDesc: "One commercial shop space available for rent.",
+        hotelDesc: "A quiet 6-room courtyard hotel designed for comfortable stays along the highway.",
+        tagPet: "Shop",
+        petTitle: "Pet & Fishing Shop",
+        petDesc: "Everyday supplies, food, accessories, and gear for pets and outdoor enthusiasts.",
+        tagRent: "For Rent",
+        rentTitle: "Commercial Space For Rent",
+        rentDesc: "One commercial unit available for lease for a retail concept or service.",
         partnerSectionTitle: "Open to Collaboration, Partnerships & Investors",
-        partnerSectionSub: "Alongside renovation, we welcome proposals for operational partnerships, investment, and commercial leasing.",
-        tagCollab: "COLLABORATION",
-        collabTitle: "Brands & Suppliers",
-        collabDesc: "Open to working with local and international suppliers, hospitality teams, and service partners.",
-        tagPartner: "PARTNERSHIP",
-        partnerTitle: "Strategic & Operational Partnership",
-        partnerDesc: "Joint initiatives and growth opportunities in a high-visibility location.",
-        tagInvest: "INVESTORS",
-        investTitle: "Investment & Growth",
-        investDesc: "Welcoming investors who see the potential of Two Roots in Natakhtari across the 6-room hotel, cafe, and commercial spaces.",
-        galleryEyebrow: "PHOTO GALLERY",
-        galleryTitle: "How the Property Looks",
-        gallerySub: "The current look of the site, our logo, and the coffee mood we will soon share with you.",
-        capExterior: "The property — cafe, courtyard and HOTEL entrance",
-        capLogo: "Two Roots — two roots, one tree",
-        capCoffee: "Freshly brewed coffee and baked goods",
-        aboutEyebrow: "STATUS & LOCATION",
+        partnerSectionSub: "While renovating, we welcome discussions around operations, co-branding, commercial leasing, and investment.",
+        tagCollab: "Collaboration",
+        collabTitle: "Brands & Services",
+        collabDesc: "Open to working with local and international suppliers, hospitality teams, and service providers.",
+        tagPartner: "Partnership",
+        partnerTitle: "Strategic & Operational Partnerships",
+        partnerDesc: "Joint initiatives and growth across a high-visibility regional location.",
+        tagInvest: "Investors",
+        investTitle: "Investment & Development",
+        investDesc: "We welcome investors interested in scaling Two Roots in Natakhtari across hospitality, cafe, and retail.",
+        galleryEyebrow: "Photo Gallery",
+        galleryTitle: "A Look at the Property",
+        gallerySub: "Current property view, brand mark, and cafe atmosphere.",
+        capExterior: "Property view — Cafe, Hotel, Shop & Space For Rent",
+        capLogo: "Two Roots — Two roots, one tree",
+        capCoffee: "Freshly brewed coffee and pastry",
+        aboutEyebrow: "Status & Location",
         aboutTitle: "See You Soon in a Refreshed Space",
-        aboutText: "Renovation and reconstruction are underway so guests can experience a well-crafted, welcoming Two Roots environment.",
+        aboutText: "Renovation works are underway to create a warm, modern, and well-organized destination.",
         labelStatus: "Current Status",
-        valStatus: "Under Renovation / Reconstruction — Opening Soon in a Refreshed Space",
+        valStatus: "Renovation in progress — opening soon",
         labelAddress: "Location",
-        valAddress: "Mtskheta, Natakhtari — Opposite Lukoil Gas Station",
+        valAddress: "Natakhtari, Mtskheta — opposite Lukoil gas station",
         labelWhatsapp: "WhatsApp",
         waChatLabel: "(Chat on WhatsApp)",
         labelMain: "Mtskheta Location",
         labelEmail: "Email",
-        formEyebrow: "CONTACT",
-        formTitle: "Send a Proposal or Message",
-        formSub: "Reach out on WhatsApp (+995 599 426 782) or by email regarding collaboration, partnership, investment, or the shop for rent.",
+        formEyebrow: "Get in Touch",
+        formTitle: "Send a Proposal or Inquiry",
+        formSub: "Reach out regarding collaboration, partnerships, investment, or the shop for rent via WhatsApp or email.",
         optCollab: "Collaboration",
         optPartner: "Partnership",
         optInvest: "Investors / Investment",
         optRent: "Shop For Rent",
         optCafeHotel: "Cafe Two Roots / 6-Room Hotel",
         btnWhatsapp: "Send via WhatsApp",
-        btnSend: "Compose Email",
-        footerCopy: "© Two Roots • Mtskheta, Natakhtari — Opposite Lukoil Gas Station • See You Soon",
+        btnSend: "Send Email",
+        footerCopy: "© Two Roots • Natakhtari, Mtskheta — Opposite Lukoil Gas Station",
         namePh: "Your Name",
         emailPh: "Your Email (optional)",
         msgPh: "Write your message or proposal...",
-        mailOpened: "Opening your email client for tworoots.mtskheta@gmail.com",
-        waOpened: "Opening WhatsApp for +995 599 426 782",
+        mailOpened: "Opening your email client to: tworoots.mtskheta@gmail.com",
+        waOpened: "Opening WhatsApp chat: +995 599 426 782",
         fillRequired: "Please enter your name and message."
       },
       ru: {
         brandTitle: "Two Roots",
-        brandSub: "Мцхета, Натахтари • Напротив заправки Lukoil",
+        brandSub: "Мцхета, Натахтари • Напротив заправки Лукойл",
         navSpaces: "Пространства",
         navPartners: "Партнёрство и инвестиции",
-        navStatus: "Статус",
+        navGallery: "Галерея",
         navContact: "Контакты",
-        heroBadge: "Идёт ремонт / реконструкция • Скоро открытие",
+        heroBadge: "Идёт обновление / реконструкция • Скоро открытие",
         eyebrow: "TWO ROOTS • МЦХЕТА, НАТАХТАРИ",
-        heroTitle: "Two Roots — идёт обновление и реконструкция",
-        heroDesc: "Коммерческая территория находится в Мцхете, Натахтари — напротив заправки Lukoil. В настоящее время идёт обновление и реконструкция объекта. Скоро встретимся с вами в обновлённом пространстве — и мы открыты для сотрудничества, партнёрства и инвесторов.",
+        heroTitle: "Two Roots — на этапе обновления и реконструкции",
+        heroDesc: "Объект находится в Натахтари (Мцхета), напротив заправки Лукойл. Сейчас идёт обновление — скоро откроемся в обновлённом формате и открыты к сотрудничеству, партнёрству и инвесторам.",
         ctaWhatsapp: "WhatsApp • +995 599 426 782",
         ctaContact: "Связаться с нами",
         ctaMtskheta: "Two Roots Мцхета",
-        spacesTitle: "Что появится на обновлённой территории",
-        spacesSub: "Опыт кафе Two Roots из Мцхеты объединяется в Натахтари с дворовым отелем, зоомагазином и сдаваемым в аренду коммерческим помещением.",
-        tagCafe: "КАФЕ • ФИЛИАЛ",
+        spacesTitle: "Что создаётся в Натахтари",
+        spacesSub: "Опыт кафе Two Roots объединяется с отелем на 6 номеров, магазином для животных и коммерческим помещением в аренду.",
+        tagCafe: "Кафе • Филиал",
         cafeTitle: "Кафе Two Roots",
-        cafeDesc: "Филиал кафе Two Roots из Мцхеты в обновлённом пространстве — кофе, выпечка и уютная атмосфера.",
-        tagHotel: "ВО ДВОРЕ • 6 НОМЕРОВ",
+        cafeDesc: "Филиал кафе Two Roots — ароматный кофе, свежая выпечка и уютная атмосфера.",
+        tagHotel: "Во дворе • 6 номеров",
         hotelTitle: "Отель на 6 номеров",
-        hotelDesc: "Отель на 6 номеров во внутреннем дворе — для спокойного отдыха и размещения.",
-        tagPet: "МАГАЗИН",
-        petTitle: "Зоомагазин",
-        petDesc: "Зоомагазин с кормами, аксессуарами и всем необходимым для животных.",
-        tagRent: "СДАЁТСЯ",
+        hotelDesc: "Спокойный отель на 6 номеров во дворе для комфортного отдыха в пути.",
+        tagPet: "Магазин",
+        petTitle: "Зоомагазин и товары",
+        petDesc: "Корма, аксессуары и полезные товары для питомцев и активного отдыха.",
+        tagRent: "Сдаётся",
         rentTitle: "Магазин в аренду",
-        rentDesc: "Одно коммерческое помещение в аренду для торговли или сервиса.",
-        partnerSectionTitle: "Открыты к сотрудничеству, партнёрству и инвестициям",
-        partnerSectionSub: "Параллельно с ремонтом мы рассматриваем интересные предложения — операционное партнёрство, инвестиции или аренда коммерческой площади.",
-        tagCollab: "СОТРУДНИЧЕСТВО",
+        rentDesc: "Одно коммерческое помещение в аренду под бизнес или сервис.",
+        partnerSectionTitle: "Открыты к сотрудничеству, партнёрству и инвесторам",
+        partnerSectionSub: "Параллельно с обновлением обсуждаем партнёрство, аренду помещения и инвестиции.",
+        tagCollab: "Сотрудничество",
         collabTitle: "Бренды и сервисы",
-        collabDesc: "Открыты к сотрудничеству с местными и международными поставщиками, командами общепита, гостеприимства и других сервисов.",
-        tagPartner: "ПАРТНЁРСТВО",
+        collabDesc: "Открыты к взаимодействию с поставщиками, командами гостеприимства и сервисами.",
+        tagPartner: "Партнёрство",
         partnerTitle: "Стратегическое и операционное партнёрство",
-        partnerDesc: "Совместные проекты и развитие направлений на растущей транзитной и региональной локации.",
-        tagInvest: "ИНВЕСТОРЫ",
+        partnerDesc: "Совместные проекты и развитие локации на оживлённом направлении.",
+        tagInvest: "Инвесторы",
         investTitle: "Инвестиции и развитие",
-        investDesc: "Мы рады инвесторам, которые видят потенциал Two Roots в Натахтари — отель на 6 номеров, кафе и коммерческие зоны.",
-        galleryEyebrow: "ФОТОГАЛЕРЕЯ",
+        investDesc: "Будем рады инвесторам, заинтересованным в развитии отеля, кафе и коммерческой зоны в Натахтари.",
+        galleryEyebrow: "Фотогалерея",
         galleryTitle: "Как выглядит объект",
-        gallerySub: "Текущий вид территории, наш логотип и кофейное настроение, которым скоро поделимся с вами.",
-        capExterior: "Вид на объект — кафе, двор и вход в HOTEL",
+        gallerySub: "Вид комплекса, логотип бренда и атмосфера кофе.",
+        capExterior: "Вид объекта — кафе, отель, магазин и помещение в аренду",
         capLogo: "Two Roots — два корня, одно дерево",
-        capCoffee: "Свежесваренный кофе и выпечка",
-        aboutEyebrow: "СТАТУС И РАСПОЛОЖЕНИЕ",
+        capCoffee: "Свежесваренный кофе и десерт",
+        aboutEyebrow: "Статус и локация",
         aboutTitle: "Скоро встретимся в обновлённом пространстве",
-        aboutText: "На объекте идёт реконструкция и обновление, чтобы гости увидели ухоженное, современное и уютное пространство с фирменным стилем Two Roots.",
+        aboutText: "Идёт реконструкция, чтобы создать удобное и современное пространство в стиле Two Roots.",
         labelStatus: "Текущий статус",
-        valStatus: "Ремонт / реконструкция — скоро открытие в обновлённом пространстве",
-        labelAddress: "Расположение",
-        valAddress: "Мцхета, Натахтари — напротив заправки Lukoil",
+        valStatus: "Обновление / реконструкция — скоро открытие",
+        labelAddress: "Адрес",
+        valAddress: "Мцхета, Натахтари — напротив заправки Лукойл",
         labelWhatsapp: "WhatsApp",
-        waChatLabel: "(написать в WhatsApp)",
+        waChatLabel: "(Написать в WhatsApp)",
         labelMain: "Объект в Мцхете",
         labelEmail: "Эл. почта",
-        formEyebrow: "КОНТАКТ",
-        formTitle: "Напишите нам предложение или сообщение",
-        formSub: "По вопросам сотрудничества, партнёрства, инвестиций или аренды магазина пишите нам в WhatsApp (+995 599 426 782) или на эл. почту.",
+        formEyebrow: "Связь",
+        formTitle: "Отправьте предложение или сообщение",
+        formSub: "Напишите нам по вопросам сотрудничества, партнёрства, инвестиций или аренды в WhatsApp или на почту.",
         optCollab: "Сотрудничество",
         optPartner: "Партнёрство",
-        optInvest: "Инвесторы / инвестиции",
+        optInvest: "Инвесторы / Инвестиции",
         optRent: "Магазин в аренду",
-        optCafeHotel: "Кафе Two Roots / отель на 6 номеров",
-        btnWhatsapp: "Отправить через WhatsApp",
-        btnSend: "Отправить по эл. почте",
-        footerCopy: "© Two Roots • Мцхета, Натахтари — напротив заправки Lukoil • Скоро встретимся",
+        optCafeHotel: "Кафе Two Roots / Отель на 6 номеров",
+        btnWhatsapp: "Отправить в WhatsApp",
+        btnSend: "Отправить email",
+        footerCopy: "© Two Roots • Мцхета, Натахтари — Напротив заправки Лукойл",
         namePh: "Ваше имя",
-        emailPh: "Ваша эл. почта (необязательно)",
+        emailPh: "Ваш email (необязательно)",
         msgPh: "Напишите ваше сообщение или предложение...",
-        mailOpened: "Открывается почтовая программа для адреса: tworoots.mtskheta@gmail.com",
-        waOpened: "Открывается WhatsApp по номеру: +995 599 426 782",
+        mailOpened: "Открывается почтовый клиент: tworoots.mtskheta@gmail.com",
+        waOpened: "Открывается WhatsApp: +995 599 426 782",
         fillRequired: "Пожалуйста, заполните имя и сообщение."
       },
       ar: {
         brandTitle: "Two Roots",
-        brandSub: "متسخيتا، ناتاخطاري • مقابل محطة وقود لوكويل",
+        brandSub: "متسخيتا، ناتاختاري • مقابل محطة لوك أويل",
         navSpaces: "المساحات",
         navPartners: "الشراكة والاستثمار",
-        navStatus: "الحالة",
-        navContact: "اتصل بنا",
-        heroBadge: "قيد التجديد وإعادة الإعمار • قريباً",
-        eyebrow: "TWO ROOTS • متسخيتا، ناتاخطاري",
-        heroTitle: "Two Roots — قيد التجديد وإعادة الإعمار",
-        heroDesc: "يقع الموقع التجاري في متسخيتا، ناتاخطاري — مقابل محطة وقود لوكويل مباشرةً. تجري حالياً أعمال التجديد وإعادة الإعمار. سنقابلكم قريباً في مساحة متجددة — ونحن منفتحون على التعاون والشراكة والاستثمار.",
+        navGallery: "المعرض",
+        navContact: "تواصل معنا",
+        heroBadge: "جارٍ التجديد وإعادة التأهيل • الافتتاح قريبًا",
+        eyebrow: "TWO ROOTS • متسخيتا، ناتاختاري",
+        heroTitle: "Two Roots — في مرحلة التجديد وإعادة التأهيل",
+        heroDesc: "يقع المشروع في ناتاختاري بمتسخيتا مقابل محطة لوك أويل. نقوم حاليًا بتجديد المكان لنستقبلكم قريبًا بحلة جديدة، ونرحب بالتعاون والشراكات والمستثمرين.",
         ctaWhatsapp: "واتساب • ‎+995 599 426 782",
-        ctaContact: "تواصلوا معنا",
+        ctaContact: "تواصل معنا",
         ctaMtskheta: "Two Roots متسخيتا",
-        spacesTitle: "ما الذي يُبنى في الموقع المتجدد",
-        spacesSub: "خبرة مقهى Two Roots من متسخيتا تجتمع في ناتاخطاري مع فندق فناء من 6 غرف، ومتجر للحيوانات الأليفة، ومساحة تجارية للإيجار.",
+        spacesTitle: "ماذا يضم المشروع في ناتاختاري",
+        spacesSub: "تجمع تجربة مقهى Two Roots بين فندق من 6 غرف في الساحة الداخلية، ومتجر للحيوانات، ومساحة تجارية للإيجار.",
         tagCafe: "مقهى • فرع",
         cafeTitle: "مقهى Two Roots",
-        cafeDesc: "فرع لمقهى Two Roots من متسخيتا في مساحة متجددة — قهوة ومعجنات وأجواء دافئة.",
-        tagHotel: "في الفناء • 6 غرف",
+        cafeDesc: "فرع جديد لمقهى Two Roots يقدم القهوة والمخبوزات الطازجة في أجواء مريحة.",
+        tagHotel: "الساحة الداخلية • 6 غرف",
         hotelTitle: "فندق من 6 غرف",
-        hotelDesc: "فندق من 6 غرف داخل الفناء مخصص لراحة وإقامة هادئة.",
+        hotelDesc: "فندق هادئ من 6 غرف في الساحة الداخلية لإقامة مريحة.",
         tagPet: "متجر",
-        petTitle: "متجر مستلزمات الحيوانات",
-        petDesc: "متجر للحيوانات الأليفة يوفر الطعام والإكسسوارات وكل المستلزمات الضرورية.",
+        petTitle: "متجر الحيوانات والمستلزمات",
+        petDesc: "مستلزمات وأطعمة للحيوانات الأليفة ومعدات متنوعة.",
         tagRent: "للإيجار",
-        rentTitle: "متجر للإيجار",
-        rentDesc: "مساحة تجارية واحدة متاحة للإيجار لأنشطة تجارية أو خدماتية.",
-        partnerSectionTitle: "منفتحون على التعاون والشراكة والاستثمار",
-        partnerSectionSub: "بالتوازي مع التجديد، نرحّب بالمقترحات — شراكة تشغيلية أو استثمار أو إيجار مساحة تجارية.",
+        rentTitle: "محل تجاري للإيجار",
+        rentDesc: "مساحة تجارية واحدة متاحة للإيجار لنشاط تجاري أو خدمي.",
+        partnerSectionTitle: "نرحب بالتعاون والشراكات والمستثمرين",
+        partnerSectionSub: "بالتوازي مع التجديد نناقش فرص الشراكة، واستئجار المساحة التجارية، والاستثمار.",
         tagCollab: "تعاون",
-        collabTitle: "العلامات التجارية والخدمات",
-        collabDesc: "نرحّب بالتعاون مع الموردين المحليين والدوليين وفرق الأغذية والضيافة والخدمات الأخرى.",
+        collabTitle: "العلامات والخدمات",
+        collabDesc: "نرحب بالتعاون مع الموردين وفرق الضيافة ومقدمي الخدمات.",
         tagPartner: "شراكة",
         partnerTitle: "شراكة استراتيجية وتشغيلية",
-        partnerDesc: "مشاريع مشتركة وتطوير لمسارات في موقع متنامٍ على الطريق الرئيسي وعلى مستوى المنطقة.",
+        partnerDesc: "مشاريع مشتركة وتطوير مستمر في موقع حيوي.",
         tagInvest: "مستثمرون",
         investTitle: "الاستثمار والتطوير",
-        investDesc: "نرحّب بالمستثمرين الذين يرون إمكانات Two Roots في ناتاخطاري — فندق من 6 غرف ومقهى ومساحات تجارية.",
+        investDesc: "نرحب بالمستثمرين المهتمين بتطوير الفندق والمقهى والمساحات التجارية في ناتاختاري.",
         galleryEyebrow: "معرض الصور",
-        galleryTitle: "كيف يبدو الموقع",
-        gallerySub: "الشكل الحالي للموقع وشعارنا وأجواء القهوة التي سنتشاركها معكم قريباً.",
-        capExterior: "منظر الموقع — المقهى والفناء ومدخل HOTEL",
-        capLogo: "Two Roots — جذرَان وشجرة واحدة",
-        capCoffee: "قهوة طازجة ومعجنات",
+        galleryTitle: "نظرة على الموقع",
+        gallerySub: "صورة الموقع والشعار وأجواء القهوة.",
+        capExterior: "واجهة الموقع — المقهى والفندق والمتجر والمساحة للإيجار",
+        capLogo: "Two Roots — جذران وشجرة واحدة",
+        capCoffee: "قهوة طازجة وحلوى",
         aboutEyebrow: "الحالة والموقع",
-        aboutTitle: "سنقابلكم قريباً في مساحة متجددة",
-        aboutText: "تجري أعمال إعادة الإعمار والتجديد ليستقبل الضيوف مساحة مرتبة وعصرية ودافئة بلمسة Two Roots.",
+        aboutTitle: "نراكم قريبًا في مساحة متجددة",
+        aboutText: "تستمر أعمال التجديد لتقديم تجربة عصرية ومريحة بطابع Two Roots.",
         labelStatus: "الحالة الحالية",
-        valStatus: "تجديد / إعادة إعمار — افتتاح قريباً في مساحة متجددة",
+        valStatus: "قيد التجديد وإعادة التأهيل — الافتتاح قريبًا",
         labelAddress: "الموقع",
-        valAddress: "متسخيتا، ناتاخطاري — مقابل محطة وقود لوكويل",
+        valAddress: "متسخيتا، ناتاختاري — مقابل محطة لوك أويل",
         labelWhatsapp: "واتساب",
-        waChatLabel: "(راسلنا على واتساب)",
-        labelMain: "موقع متسخيتا",
+        waChatLabel: "(مراسلة عبر واتساب)",
+        labelMain: "فرع متسخيتا",
         labelEmail: "البريد الإلكتروني",
-        formEyebrow: "التواصل",
-        formTitle: "أرسلوا لنا مقترحاً أو رسالة",
-        formSub: "للتعاون أو الشراكة أو الاستثمار أو استئجار المتجر، راسلونا على واتساب (‎+995 599 426 782) أو عبر البريد الإلكتروني.",
+        formEyebrow: "تواصل",
+        formTitle: "أرسل عرضًا أو رسالة",
+        formSub: "تواصل معنا بخصوص التعاون أو الشراكة أو الاستثمار أو الإيجار عبر واتساب أو البريد الإلكتروني.",
         optCollab: "تعاون",
         optPartner: "شراكة",
         optInvest: "مستثمرون / استثمار",
-        optRent: "متجر للإيجار",
-        optCafeHotel: "مقهى Two Roots / فندق من 6 غرف",
+        optRent: "محل للإيجار",
+        optCafeHotel: "مقهى Two Roots / فندق 6 غرف",
         btnWhatsapp: "إرسال عبر واتساب",
-        btnSend: "إرسال بالبريد الإلكتروني",
-        footerCopy: "© Two Roots • متسخيتا، ناتاخطاري — مقابل محطة وقود لوكويل • قريباً",
-        namePh: "اسمك",
-        emailPh: "بريدك الإلكتروني (اختياري)",
-        msgPh: "اكتب رسالتك أو مقترحك...",
-        mailOpened: "يُفتح برنامج البريد الإلكتروني للعنوان: tworoots.mtskheta@gmail.com",
-        waOpened: "يُفتح واتساب على الرقم: ‎+995 599 426 782",
+        btnSend: "إرسال بريد إلكتروني",
+        footerCopy: "© Two Roots • متسخيتا، ناتاختاري — مقابل محطة لوك أويل",
+        namePh: "الاسم",
+        emailPh: "البريد الإلكتروني (اختياري)",
+        msgPh: "اكتب رسالتك أو عرضك...",
+        mailOpened: "جارٍ فتح تطبيق البريد الإلكتروني: tworoots.mtskheta@gmail.com",
+        waOpened: "جارٍ فتح واتساب: ‎+995 599 426 782",
         fillRequired: "يرجى إدخال الاسم والرسالة."
       }
     };
 
-    let currentLang = "ka";
     const langButtons = document.querySelectorAll(".lang-btn");
+    const nameInput = document.getElementById("nameInput");
+    const emailInput = document.getElementById("emailInput");
+    const topicInput = document.getElementById("topicInput");
+    const messageInput = document.getElementById("messageInput");
     const formStatus = document.getElementById("formStatus");
+    const inquiryForm = document.getElementById("inquiryForm");
+    const sendWhatsappBtn = document.getElementById("sendWhatsappBtn");
+
+    let currentLang = "ka";
 
     function applyLanguage(lang) {
       currentLang = lang;
+      const dict = translations[lang] || translations.ka;
       document.documentElement.lang = lang;
-      document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
       langButtons.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
@@ -1010,74 +986,56 @@
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
+        if (dict[key]) el.textContent = dict[key];
       });
 
-      document.getElementById("nameInput").placeholder = translations[lang].namePh;
-      document.getElementById("emailInput").placeholder = translations[lang].emailPh;
-      document.getElementById("messageInput").placeholder = translations[lang].msgPh;
-
-      try {
-        localStorage.setItem("twoRootsLang", lang);
-      } catch (e) { /* storage unavailable */ }
+      nameInput.placeholder = dict.namePh;
+      emailInput.placeholder = dict.emailPh;
+      messageInput.placeholder = dict.msgPh;
     }
 
     langButtons.forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    function getFormValues() {
-      return {
-        name: document.getElementById("nameInput").value.trim(),
-        email: document.getElementById("emailInput").value.trim(),
-        topic: document.getElementById("topicInput").value,
-        message: document.getElementById("messageInput").value.trim()
-      };
+    function buildMessageText() {
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const topic = topicInput.value;
+      const msg = messageInput.value.trim();
+      return [
+        `Two Roots Natakhtari — ${topic}`,
+        `Name: ${name}`,
+        email ? `Email: ${email}` : null,
+        `Message: ${msg}`
+      ].filter(Boolean).join("\n");
     }
 
-    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
-      const { name, email, topic, message } = getFormValues();
-      if (!name || !message) {
-        formStatus.textContent = translations[currentLang].fillRequired;
+    sendWhatsappBtn.addEventListener("click", () => {
+      const dict = translations[currentLang] || translations.ka;
+      if (!nameInput.value.trim() || !messageInput.value.trim()) {
+        formStatus.textContent = dict.fillRequired;
         return;
       }
-
-      const lines = [
-        `Two Roots Natakhtari — ${topic}`,
-        `Name: ${name}`
-      ];
-      if (email) {
-        lines.push(`Email: ${email}`);
-      }
-      lines.push("", message);
-
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-      formStatus.textContent = translations[currentLang].waOpened;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessageText())}`;
+      formStatus.textContent = dict.waOpened;
+      window.open(url, "_blank", "noopener,noreferrer");
     });
 
-    document.getElementById("inquiryForm").addEventListener("submit", (e) => {
+    inquiryForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const { name, email, topic, message } = getFormValues();
-
-      const subject = encodeURIComponent(`Two Roots Natakhtari — ${topic}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email || "-"}\nTopic: ${topic}\n\n${message}`
-      );
-
+      const dict = translations[currentLang] || translations.ka;
+      if (!nameInput.value.trim() || !messageInput.value.trim()) {
+        formStatus.textContent = dict.fillRequired;
+        return;
+      }
+      const subject = encodeURIComponent(`Two Roots Natakhtari: ${topicInput.value} — ${nameInput.value.trim()}`);
+      const body = encodeURIComponent(buildMessageText());
+      formStatus.textContent = dict.mailOpened;
       window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-      formStatus.textContent = translations[currentLang].mailOpened;
     });
 
-    // Restore saved language, default Georgian
-    let savedLang = "ka";
-    try {
-      savedLang = localStorage.getItem("twoRootsLang") || "ka";
-    } catch (e) { /* storage unavailable */ }
-    if (!translations[savedLang]) savedLang = "ka";
-    applyLanguage(savedLang);
+    applyLanguage("ka");
   </script>
 </body>
 </html>
