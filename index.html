@@ -20,6 +20,7 @@
       --accent-dark: #1b3625;
       --accent-2: #a35a2a;
       --whatsapp: #1b7a43;
+      --map: #1f5c8a;
       --border: rgba(26, 28, 24, 0.11);
       --radius: 20px;
       --shadow: 0 16px 40px rgba(20, 24, 18, 0.08);
@@ -41,7 +42,6 @@
 
     .container { width: min(1180px, 92%); margin: 0 auto; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -78,7 +78,7 @@
     }
 
     .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .brand-title { font-weight: 700; font-size: 1.15rem; }
     .brand-sub { font-size: 0.78rem; color: var(--muted); }
 
     nav { display: flex; align-items: center; gap: 22px; }
@@ -88,7 +88,6 @@
       font-size: 0.92rem;
       font-weight: 500;
       opacity: 0.85;
-      transition: opacity 0.2s, color 0.2s;
     }
     nav a:hover { opacity: 1; color: var(--accent); }
 
@@ -111,11 +110,9 @@
       padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
     }
     .lang-btn.active { background: var(--accent); color: #fff; }
 
-    /* Hero */
     .hero { padding: 34px 0 48px; }
 
     .hero-card {
@@ -206,16 +203,15 @@
       border-radius: 13px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-whatsapp { background: var(--whatsapp); color: #fff; }
-    .btn-whatsapp:hover { opacity: 0.94; }
+    .btn-map { background: var(--map); color: #fff; }
     .btn-secondary { background: var(--surface-soft); color: var(--ink); border-color: var(--border); }
 
-    /* Sections */
     section { padding: 48px 0; }
     .section-head { margin-bottom: 26px; }
     .section-head h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); margin-bottom: 8px; }
@@ -263,7 +259,6 @@
     .card h3 { font-size: 1.12rem; }
     .card p { color: var(--muted); font-size: 0.91rem; }
 
-    /* Gallery */
     .gallery-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -292,7 +287,6 @@
 
     .gallery-card figcaption { font-size: 0.88rem; color: var(--muted); text-align: center; }
 
-    /* Split Info & Form */
     .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
 
     .panel {
@@ -326,6 +320,8 @@
     }
     .inline-wa-link:hover { text-decoration: underline; }
 
+    .panel-actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+
     .form-grid { display: grid; gap: 14px; margin-top: 16px; }
     input, select, textarea {
       width: 100%;
@@ -337,16 +333,11 @@
       border-radius: 12px;
       padding: 12px 14px;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(39, 76, 53, 0.25);
-      border-color: var(--accent);
-    }
     textarea { min-height: 110px; resize: vertical; }
     .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .form-actions .btn { flex: 1 1 200px; }
     .form-status { font-size: 0.88rem; color: var(--accent); min-height: 22px; font-weight: 500; }
 
-    /* Floating WhatsApp */
     .wa-float {
       position: fixed;
       bottom: 22px;
@@ -362,12 +353,9 @@
       justify-content: center;
       box-shadow: 0 12px 28px rgba(27, 122, 67, 0.42);
       text-decoration: none;
-      transition: transform 0.2s ease;
     }
-    .wa-float:hover { transform: scale(1.07); }
     .wa-float svg { width: 28px; height: 28px; }
 
-    /* Footer */
     footer {
       margin-top: 28px;
       padding: 28px 0 96px;
@@ -404,7 +392,7 @@
   <header>
     <div class="container nav-wrap">
       <a href="#" class="brand">
-        <img class="brand-logo" src="logo.jpg" alt="Two Roots logo" />
+        <img class="brand-logo" data-photo="logo" src="logo.jpg" alt="Two Roots logo" />
         <span class="brand-text">
           <span class="brand-title" data-i18n="brandTitle">Two Roots</span>
           <span class="brand-sub" data-i18n="brandSub">მცხეთა, ნატახტარი • ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ</span>
@@ -432,7 +420,7 @@
       <div class="container">
         <div class="hero-card">
           <div class="hero-media">
-            <img src="exterior.jpg" alt="Two Roots Natakhtari cafe, hotel and shop" />
+            <img data-photo="exterior" src="exterior.jpg" alt="Two Roots Natakhtari cafe, hotel and shop" />
             <div class="hero-overlay"></div>
             <div class="hero-badge" data-i18n="heroBadge">მიმდინარეობს განახლება / რეკონსტრუქცია • მალე შევხვდებით</div>
           </div>
@@ -447,6 +435,14 @@
             </div>
 
             <div class="hero-actions">
+              <a
+                href="https://maps.app.goo.gl/wfTMYpcmzr5VDe3p8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-map"
+              >
+                <span data-i18n="ctaMap">📍 Google Maps — მისამართი</span>
+              </a>
               <a
                 href="https://wa.me/995599426782?text=Hello%20Two%20Roots%20Natakhtari%2C%20I%20would%20like%20to%20connect."
                 target="_blank"
@@ -474,7 +470,7 @@
 
         <div class="grid-4">
           <article class="card">
-            <img class="card-thumb" src="coffee.jpg" alt="Cafe Two Roots coffee" />
+            <img class="card-thumb" data-photo="coffee" src="coffee.jpg" alt="Cafe Two Roots coffee" />
             <div class="card-body">
               <span class="tag" data-i18n="tagCafe">კაფე • ფილიალი</span>
               <h3 data-i18n="cafeTitle">კაფე Two Roots</h3>
@@ -483,7 +479,7 @@
           </article>
 
           <article class="card">
-            <img class="card-thumb" src="exterior.jpg" alt="Two Roots 6-room hotel" />
+            <img class="card-thumb" data-photo="exterior" src="exterior.jpg" alt="Two Roots 6-room hotel" />
             <div class="card-body">
               <span class="tag" data-i18n="tagHotel">ეზოში • 6 ნომერი</span>
               <h3 data-i18n="hotelTitle">6-ნომრიანი სასტუმრო</h3>
@@ -492,7 +488,7 @@
           </article>
 
           <article class="card">
-            <img class="card-thumb" src="exterior.jpg" alt="Pet and fishing shop" />
+            <img class="card-thumb" data-photo="exterior" src="exterior.jpg" alt="Pet and fishing shop" />
             <div class="card-body">
               <span class="tag" data-i18n="tagPet">მაღაზია</span>
               <h3 data-i18n="petTitle">ცხოველების მაღაზია</h3>
@@ -501,7 +497,7 @@
           </article>
 
           <article class="card">
-            <img class="card-thumb" src="exterior.jpg" alt="Commercial space for rent" />
+            <img class="card-thumb" data-photo="exterior" src="exterior.jpg" alt="Commercial space for rent" />
             <div class="card-body">
               <span class="tag rent" data-i18n="tagRent">ქირავდება</span>
               <h3 data-i18n="rentTitle">გასაქირავებელი მაღაზია</h3>
@@ -557,15 +553,15 @@
 
         <div class="grid-3">
           <figure class="gallery-card">
-            <img src="exterior.jpg" alt="Two Roots Natakhtari exterior" />
+            <img data-photo="exterior" src="exterior.jpg" alt="Two Roots Natakhtari exterior" />
             <figcaption data-i18n="capExterior">ობიექტის ხედი — კაფე, სასტუმრო, მაღაზია და გასაქირავებელი სივრცე</figcaption>
           </figure>
           <figure class="gallery-card">
-            <img class="logo-fit" src="logo.jpg" alt="Two Roots logo" />
+            <img class="logo-fit" data-photo="logo" src="logo.jpg" alt="Two Roots logo" />
             <figcaption data-i18n="capLogo">Two Roots — ორი ფესვი, ერთი ხე</figcaption>
           </figure>
           <figure class="gallery-card">
-            <img src="coffee.jpg" alt="Fresh coffee at Two Roots" />
+            <img data-photo="coffee" src="coffee.jpg" alt="Fresh coffee at Two Roots" />
             <figcaption data-i18n="capCoffee">ახალდამზადებული ყავა და დესერტი</figcaption>
           </figure>
         </div>
@@ -607,6 +603,12 @@
               <span class="info-value"><a href="mailto:tworoots.mtskheta@gmail.com" style="color: inherit;">tworoots.mtskheta@gmail.com</a></span>
             </li>
           </ul>
+
+          <div class="panel-actions">
+            <a href="https://maps.app.goo.gl/wfTMYpcmzr5VDe3p8" target="_blank" rel="noopener noreferrer" class="btn btn-map">
+              <span data-i18n="ctaMap">📍 Google Maps — მისამართი</span>
+            </a>
+          </div>
         </div>
 
         <div class="panel" id="contact">
@@ -652,6 +654,9 @@
     <div class="container footer-inner">
       <div data-i18n="footerCopy">© Two Roots • მცხეთა, ნატახტარი — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ</div>
       <div class="footer-contacts">
+        <a href="https://maps.app.goo.gl/wfTMYpcmzr5VDe3p8" target="_blank" rel="noopener noreferrer" style="color: var(--map); font-weight: 600; text-decoration: none;">
+          📍 Google Maps
+        </a>
         <a href="https://wa.me/995599426782" target="_blank" rel="noopener noreferrer" class="inline-wa-link">
           WhatsApp: +995 599 426 782
         </a>
@@ -663,6 +668,52 @@
   <script>
     const WHATSAPP_NUMBER = "995599426782";
     const EMAIL = "tworoots.mtskheta@gmail.com";
+
+    // ფოტოების ავტომატური კანდიდატები (რომ რა სახელითაც უნდა იყოს ატვირთული, ჩაიტვირთოს)
+    const PHOTO_CANDIDATES = {
+      logo: [
+        "logo.jpg",
+        "images/logo.jpg",
+        "1000034499.jpg",
+        "images/1000034499.jpg",
+        "logo.png",
+        "images/logo.png"
+      ],
+      exterior: [
+        "exterior.jpg",
+        "images/exterior.jpg",
+        "1000034535.jpg",
+        "images/1000034535.jpg",
+        "Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg",
+        "exterior.jpeg"
+      ],
+      coffee: [
+        "coffee.jpg",
+        "images/coffee.jpg",
+        "1000034504.jpg",
+        "images/1000034504.jpg",
+        "coffee.jpeg"
+      ]
+    };
+
+    document.querySelectorAll("img[data-photo]").forEach((img) => {
+      const key = img.getAttribute("data-photo");
+      const list = PHOTO_CANDIDATES[key] || [];
+      let idx = 0;
+
+      img.addEventListener("error", () => {
+        idx += 1;
+        if (idx < list.length) {
+          img.src = list[idx];
+        } else {
+          img.style.visibility = "hidden";
+        }
+      });
+
+      if (list.length > 0) {
+        img.src = list[0];
+      }
+    });
 
     const translations = {
       ka: {
@@ -676,6 +727,7 @@
         eyebrow: "TWO ROOTS • მცხეთა, ნატახტარი",
         heroTitle: "Two Roots — განახლებისა და რეკონსტრუქციის ეტაპზე",
         heroDesc: "კომერციული ტერიტორია მდებარეობს მცხეთაში, ნატახტარში — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ. ამ ეტაპზე მიმდინარეობს ობიექტის განახლება და რეკონსტრუქცია. მალე შევხვდებით განახლებულ გარემოში — და ღია ვართ თანამშრომლობისთვის, პარტნიორობისა და ინვესტორებისთვის.",
+        ctaMap: "📍 Google Maps — მისამართი",
         ctaWhatsapp: "WhatsApp • +995 599 426 782",
         ctaContact: "დაგვიკავშირდით",
         ctaMtskheta: "Two Roots მცხეთა",
@@ -750,6 +802,7 @@
         eyebrow: "TWO ROOTS • MTSKHETA, NATAKHTARI",
         heroTitle: "Two Roots — Currently Under Renovation",
         heroDesc: "Located in Natakhtari, Mtskheta, opposite the Lukoil gas station. We are currently renovating and updating the space — opening soon in a refreshed setting, and open to collaboration, partnerships, and investors.",
+        ctaMap: "📍 Google Maps — Location",
         ctaWhatsapp: "WhatsApp • +995 599 426 782",
         ctaContact: "Contact Us",
         ctaMtskheta: "Two Roots Mtskheta",
@@ -824,6 +877,7 @@
         eyebrow: "TWO ROOTS • МЦХЕТА, НАТАХТАРИ",
         heroTitle: "Two Roots — на этапе обновления и реконструкции",
         heroDesc: "Объект находится в Натахтари (Мцхета), напротив заправки Лукойл. Сейчас идёт обновление — скоро откроемся в обновлённом формате и открыты к сотрудничеству, партнёрству и инвесторам.",
+        ctaMap: "📍 Google Maps — Адрес",
         ctaWhatsapp: "WhatsApp • +995 599 426 782",
         ctaContact: "Связаться с нами",
         ctaMtskheta: "Two Roots Мцхета",
@@ -898,6 +952,7 @@
         eyebrow: "TWO ROOTS • متسخيتا، ناتاختاري",
         heroTitle: "Two Roots — في مرحلة التجديد وإعادة التأهيل",
         heroDesc: "يقع المشروع في ناتاختاري بمتسخيتا مقابل محطة لوك أويل. نقوم حاليًا بتجديد المكان لنستقبلكم قريبًا بحلة جديدة، ونرحب بالتعاون والشراكات والمستثمرين.",
+        ctaMap: "📍 خرائط جوجل — الموقع",
         ctaWhatsapp: "واتساب • ‎+995 599 426 782",
         ctaContact: "تواصل معنا",
         ctaMtskheta: "Two Roots متسخيتا",
