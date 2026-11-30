@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Two Roots — მცხეთა, ნატახტარი | განახლების პროცესში</title>
   <meta name="description" content="Two Roots Natakhtari — cafe, 6-room hotel, pet & fishing shop and commercial space for rent in Mtskheta, Natakhtari, opposite Lukoil gas station." />
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -67,14 +66,30 @@
       color: var(--ink);
     }
 
-    .brand-logo {
+    .brand-badge {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-      background: #1b3625;
+      background: var(--accent);
+      color: #f5f2eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      border: 2px solid var(--accent-dark);
       flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
     }
 
     .brand-text { display: flex; flex-direction: column; }
@@ -125,7 +140,7 @@
 
     .hero-media {
       position: relative;
-      min-height: 280px;
+      min-height: 260px;
       max-height: 540px;
       overflow: hidden;
       background: #1b221d;
@@ -279,12 +294,6 @@
       display: block;
     }
 
-    .gallery-card img.logo-fit {
-      object-fit: contain;
-      background: #1b3625;
-      padding: 12px;
-    }
-
     .gallery-card figcaption { font-size: 0.88rem; color: var(--muted); text-align: center; }
 
     .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
@@ -392,7 +401,10 @@
   <header>
     <div class="container nav-wrap">
       <a href="#" class="brand">
-        <img class="brand-logo" data-photo="logo" src="logo.jpg" alt="Two Roots logo" />
+        <span class="brand-badge">
+          TR
+          <img src="logo.jpg" alt="Two Roots logo" onload="this.style.display='block'" onerror="this.style.display='none'" style="display:none; position:absolute; inset:0;" />
+        </span>
         <span class="brand-text">
           <span class="brand-title" data-i18n="brandTitle">Two Roots</span>
           <span class="brand-sub" data-i18n="brandSub">მცხეთა, ნატახტარი • ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ</span>
@@ -420,7 +432,7 @@
       <div class="container">
         <div class="hero-card">
           <div class="hero-media">
-            <img data-photo="exterior" src="exterior.jpg" alt="Two Roots Natakhtari cafe, hotel and shop" />
+            <img src="Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg" alt="Two Roots Natakhtari cafe, hotel and shop" />
             <div class="hero-overlay"></div>
             <div class="hero-badge" data-i18n="heroBadge">მიმდინარეობს განახლება / რეკონსტრუქცია • მალე შევხვდებით</div>
           </div>
@@ -436,7 +448,7 @@
 
             <div class="hero-actions">
               <a
-                href="https://maps.app.goo.gl/wfTMYpcmzr5VDe3p8"
+                href="https://maps.app.goo.gl/Epi1gXHqi7F92hCH9"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-map"
@@ -470,7 +482,7 @@
 
         <div class="grid-4">
           <article class="card">
-            <img class="card-thumb" data-photo="coffee" src="coffee.jpg" alt="Cafe Two Roots coffee" />
+            <img class="card-thumb" src="coffee.jpg" alt="Cafe Two Roots coffee" />
             <div class="card-body">
               <span class="tag" data-i18n="tagCafe">კაფე • ფილიალი</span>
               <h3 data-i18n="cafeTitle">კაფე Two Roots</h3>
@@ -479,7 +491,7 @@
           </article>
 
           <article class="card">
-            <img class="card-thumb" data-photo="exterior" src="exterior.jpg" alt="Two Roots 6-room hotel" />
+            <img class="card-thumb" src="Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg" alt="Two Roots 6-room hotel" />
             <div class="card-body">
               <span class="tag" data-i18n="tagHotel">ეზოში • 6 ნომერი</span>
               <h3 data-i18n="hotelTitle">6-ნომრიანი სასტუმრო</h3>
@@ -488,7 +500,7 @@
           </article>
 
           <article class="card">
-            <img class="card-thumb" data-photo="exterior" src="exterior.jpg" alt="Pet and fishing shop" />
+            <img class="card-thumb" src="Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg" alt="Pet and fishing shop" />
             <div class="card-body">
               <span class="tag" data-i18n="tagPet">მაღაზია</span>
               <h3 data-i18n="petTitle">ცხოველების მაღაზია</h3>
@@ -497,7 +509,7 @@
           </article>
 
           <article class="card">
-            <img class="card-thumb" data-photo="exterior" src="exterior.jpg" alt="Commercial space for rent" />
+            <img class="card-thumb" src="Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg" alt="Commercial space for rent" />
             <div class="card-body">
               <span class="tag rent" data-i18n="tagRent">ქირავდება</span>
               <h3 data-i18n="rentTitle">გასაქირავებელი მაღაზია</h3>
@@ -548,21 +560,21 @@
         <div class="section-head">
           <span class="eyebrow" data-i18n="galleryEyebrow">ფოტო გალერეა</span>
           <h2 data-i18n="galleryTitle">როგორ გამოიყურება ობიექტი</h2>
-          <p data-i18n="gallerySub">ობიექტის ვიზუალი, ბრენდის ლოგო და კაფეს ატმოსფერო ნატახტარში.</p>
+          <p data-i18n="gallerySub">ობიექტის ვიზუალი, ყავის ატმოსფერო და მიმდინარე სტატუსი ნატახტარში.</p>
         </div>
 
         <div class="grid-3">
           <figure class="gallery-card">
-            <img data-photo="exterior" src="exterior.jpg" alt="Two Roots Natakhtari exterior" />
+            <img src="Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg" alt="Two Roots Natakhtari exterior" />
             <figcaption data-i18n="capExterior">ობიექტის ხედი — კაფე, სასტუმრო, მაღაზია და გასაქირავებელი სივრცე</figcaption>
           </figure>
           <figure class="gallery-card">
-            <img class="logo-fit" data-photo="logo" src="logo.jpg" alt="Two Roots logo" />
-            <figcaption data-i18n="capLogo">Two Roots — ორი ფესვი, ერთი ხე</figcaption>
+            <img src="coffee.jpg" alt="Fresh coffee at Two Roots" />
+            <figcaption data-i18n="capCoffee">ახალდამზადებული ყავა და დესერტი</figcaption>
           </figure>
           <figure class="gallery-card">
-            <img data-photo="coffee" src="coffee.jpg" alt="Fresh coffee at Two Roots" />
-            <figcaption data-i18n="capCoffee">ახალდამზადებული ყავა და დესერტი</figcaption>
+            <img src="Screenshot_20261130_091925_ChatGPT.jpg" alt="Two Roots Natakhtari status preview" />
+            <figcaption data-i18n="capStatus">განახლებისა და კონცეფციის მიმოხილვა</figcaption>
           </figure>
         </div>
       </div>
@@ -605,7 +617,7 @@
           </ul>
 
           <div class="panel-actions">
-            <a href="https://maps.app.goo.gl/wfTMYpcmzr5VDe3p8" target="_blank" rel="noopener noreferrer" class="btn btn-map">
+            <a href="https://maps.app.goo.gl/Epi1gXHqi7F92hCH9" target="_blank" rel="noopener noreferrer" class="btn btn-map">
               <span data-i18n="ctaMap">📍 Google Maps — მისამართი</span>
             </a>
           </div>
@@ -654,7 +666,7 @@
     <div class="container footer-inner">
       <div data-i18n="footerCopy">© Two Roots • მცხეთა, ნატახტარი — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ</div>
       <div class="footer-contacts">
-        <a href="https://maps.app.goo.gl/wfTMYpcmzr5VDe3p8" target="_blank" rel="noopener noreferrer" style="color: var(--map); font-weight: 600; text-decoration: none;">
+        <a href="https://maps.app.goo.gl/Epi1gXHqi7F92hCH9" target="_blank" rel="noopener noreferrer" style="color: var(--map); font-weight: 600; text-decoration: none;">
           📍 Google Maps
         </a>
         <a href="https://wa.me/995599426782" target="_blank" rel="noopener noreferrer" class="inline-wa-link">
@@ -668,52 +680,6 @@
   <script>
     const WHATSAPP_NUMBER = "995599426782";
     const EMAIL = "tworoots.mtskheta@gmail.com";
-
-    // ფოტოების ავტომატური კანდიდატები (რომ რა სახელითაც უნდა იყოს ატვირთული, ჩაიტვირთოს)
-    const PHOTO_CANDIDATES = {
-      logo: [
-        "logo.jpg",
-        "images/logo.jpg",
-        "1000034499.jpg",
-        "images/1000034499.jpg",
-        "logo.png",
-        "images/logo.png"
-      ],
-      exterior: [
-        "exterior.jpg",
-        "images/exterior.jpg",
-        "1000034535.jpg",
-        "images/1000034535.jpg",
-        "Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg",
-        "exterior.jpeg"
-      ],
-      coffee: [
-        "coffee.jpg",
-        "images/coffee.jpg",
-        "1000034504.jpg",
-        "images/1000034504.jpg",
-        "coffee.jpeg"
-      ]
-    };
-
-    document.querySelectorAll("img[data-photo]").forEach((img) => {
-      const key = img.getAttribute("data-photo");
-      const list = PHOTO_CANDIDATES[key] || [];
-      let idx = 0;
-
-      img.addEventListener("error", () => {
-        idx += 1;
-        if (idx < list.length) {
-          img.src = list[idx];
-        } else {
-          img.style.visibility = "hidden";
-        }
-      });
-
-      if (list.length > 0) {
-        img.src = list[0];
-      }
-    });
 
     const translations = {
       ka: {
@@ -758,10 +724,10 @@
         investDesc: "მივესალმებით ინვესტორებს, რომლებიც ხედავენ Two Roots-ის პოტენციალს ნატახტარში — 6-ნომრიანი სასტუმროს, კაფისა და კომერციული ზონების განვითარებაში.",
         galleryEyebrow: "ფოტო გალერეა",
         galleryTitle: "როგორ გამოიყურება ობიექტი",
-        gallerySub: "ობიექტის ვიზუალი, ბრენდის ლოგო და კაფეს ატმოსფერო ნატახტარში.",
+        gallerySub: "ობიექტის ვიზუალი, ყავის ატმოსფერო და მიმდინარე სტატუსი ნატახტარში.",
         capExterior: "ობიექტის ხედი — კაფე, სასტუმრო, მაღაზია და გასაქირავებელი სივრცე",
-        capLogo: "Two Roots — ორი ფესვი, ერთი ხე",
         capCoffee: "ახალდამზადებული ყავა და დესერტი",
+        capStatus: "განახლებისა და კონცეფციის მიმოხილვა",
         aboutEyebrow: "სტატუსი და მდებარეობა",
         aboutTitle: "მალე შევხვდებით განახლებულ გარემოში",
         aboutText: "ობიექტზე მიმდინარეობს რეკონსტრუქცია და განახლება, რათა სტუმრებს დახვდეს გამართული, თანამედროვე და მყუდრო გარემო Two Roots-ის ხელწერით.",
@@ -833,10 +799,10 @@
         investDesc: "We welcome investors interested in scaling Two Roots in Natakhtari across hospitality, cafe, and retail.",
         galleryEyebrow: "Photo Gallery",
         galleryTitle: "A Look at the Property",
-        gallerySub: "Current property view, brand mark, and cafe atmosphere.",
+        gallerySub: "Property view, coffee mood, and status preview.",
         capExterior: "Property view — Cafe, Hotel, Shop & Space For Rent",
-        capLogo: "Two Roots — Two roots, one tree",
         capCoffee: "Freshly brewed coffee and pastry",
+        capStatus: "Renovation & concept preview",
         aboutEyebrow: "Status & Location",
         aboutTitle: "See You Soon in a Refreshed Space",
         aboutText: "Renovation works are underway to create a warm, modern, and well-organized destination.",
@@ -908,10 +874,10 @@
         investDesc: "Будем рады инвесторам, заинтересованным в развитии отеля, кафе и коммерческой зоны в Натахтари.",
         galleryEyebrow: "Фотогалерея",
         galleryTitle: "Как выглядит объект",
-        gallerySub: "Вид комплекса, логотип бренда и атмосфера кофе.",
+        gallerySub: "Вид комплекса, атмосфера кофе и превью статуса.",
         capExterior: "Вид объекта — кафе, отель, магазин и помещение в аренду",
-        capLogo: "Two Roots — два корня, одно дерево",
         capCoffee: "Свежесваренный кофе и десерт",
+        capStatus: "Обзор обновления и концепции",
         aboutEyebrow: "Статус и локация",
         aboutTitle: "Скоро встретимся в обновлённом пространстве",
         aboutText: "Идёт реконструкция, чтобы создать удобное и современное пространство в стиле Two Roots.",
@@ -983,10 +949,10 @@
         investDesc: "نرحب بالمستثمرين المهتمين بتطوير الفندق والمقهى والمساحات التجارية في ناتاختاري.",
         galleryEyebrow: "معرض الصور",
         galleryTitle: "نظرة على الموقع",
-        gallerySub: "صورة الموقع والشعار وأجواء القهوة.",
+        gallerySub: "صورة الموقع وأجواء القهوة ومعاينة الحالة.",
         capExterior: "واجهة الموقع — المقهى والفندق والمتجر والمساحة للإيجار",
-        capLogo: "Two Roots — جذران وشجرة واحدة",
         capCoffee: "قهوة طازجة وحلوى",
+        capStatus: "نظرة على التجديد والمشروع",
         aboutEyebrow: "الحالة والموقع",
         aboutTitle: "نراكم قريبًا في مساحة متجددة",
         aboutText: "تستمر أعمال التجديد لتقديم تجربة عصرية ومريحة بطابع Two Roots.",
