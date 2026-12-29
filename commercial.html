@@ -9,20 +9,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f1ea;
-      --surface: #ffffff;
-      --surface-warm: #ebe5d8;
-      --ink: #1a211c;
-      --muted: #586059;
-      --forest: #1f3d2b;
-      --forest-light: #2d543c;
-      --wood: #8b5a34;
-      --wood-soft: rgba(139, 90, 52, 0.12);
-      --stone: #d8d1c2;
+      --bg: #f5f2eb;
+      --bg-stone: #ece6d9;
+      --surface: #fcfbf8;
+      --surface-warm: #e8e1d3;
+      --ink: #18201a;
+      --muted: #556058;
+      --forest: #1b3426;
+      --forest-light: #284a37;
+      --bronze: #9a7445;
+      --bronze-soft: rgba(154, 116, 69, 0.13);
+      --stone: #d6cebe;
       --whatsapp: #1d7a46;
-      --border: rgba(26, 33, 28, 0.11);
+      --border: rgba(27, 52, 38, 0.13);
       --radius: 18px;
-      --shadow: 0 14px 38px rgba(24, 32, 26, 0.07);
+      --shadow: 0 14px 36px rgba(24, 32, 26, 0.06);
     }
 
     * {
@@ -37,9 +38,11 @@
 
     body {
       font-family: 'Noto Sans Georgian', 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(154, 116, 69, 0.08), transparent 42%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-stone) 100%);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.68;
     }
 
     html[lang="ar"] body {
@@ -57,7 +60,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(244, 241, 234, 0.92);
+      background: rgba(245, 242, 235, 0.92);
       border-bottom: 1px solid var(--border);
     }
 
@@ -106,14 +109,14 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
       color: var(--ink);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 500;
       opacity: 0.88;
       transition: opacity 0.2s, color 0.2s;
@@ -122,7 +125,7 @@
     nav a:hover,
     nav a.active-link {
       opacity: 1;
-      color: var(--forest);
+      color: var(--bronze);
       font-weight: 700;
     }
 
@@ -152,12 +155,12 @@
 
     .lang-btn.active {
       background: var(--forest);
-      color: #fff;
+      color: #f5f2eb;
     }
 
     /* Hero */
     .hero {
-      padding: 36px 0 44px;
+      padding: 34px 0 42px;
     }
 
     .hero-card {
@@ -171,7 +174,7 @@
     .hero-media {
       position: relative;
       min-height: 290px;
-      max-height: 540px;
+      max-height: 520px;
       overflow: hidden;
       background: var(--forest);
       display: flex;
@@ -182,7 +185,7 @@
     .hero-media img {
       width: 100%;
       height: 100%;
-      max-height: 540px;
+      max-height: 520px;
       object-fit: cover;
       display: block;
     }
@@ -191,13 +194,13 @@
       position: absolute;
       inset-inline-start: 20px;
       bottom: 20px;
-      background: rgba(26, 33, 28, 0.88);
-      color: #fff;
+      background: rgba(27, 52, 38, 0.9);
+      color: #f5f2eb;
       padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.82rem;
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(214, 185, 140, 0.35);
     }
 
     .hero-content {
@@ -214,7 +217,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.9px;
-      color: var(--wood);
+      color: var(--bronze);
       margin-bottom: 10px;
     }
 
@@ -224,8 +227,8 @@
     }
 
     h1 {
-      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
-      line-height: 1.25;
+      font-size: clamp(1.65rem, 3vw, 2.32rem);
+      line-height: 1.24;
       margin-bottom: 14px;
       color: var(--forest);
     }
@@ -268,7 +271,7 @@
 
     .btn-primary {
       background: var(--forest);
-      color: #fff;
+      color: #f5f2eb;
     }
 
     .btn-primary:hover {
@@ -302,7 +305,43 @@
 
     .section-head p {
       color: var(--muted);
-      max-width: 820px;
+      max-width: 840px;
+    }
+
+    /* Strategic Location */
+    .location-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bronze);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 20px;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .location-item {
+      background: var(--bg);
+      border: 1px solid var(--stone);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .location-item h3 {
+      font-size: 1.02rem;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .location-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
     .grid-3 {
@@ -328,7 +367,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
-      box-shadow: 0 6px 20px rgba(24, 26, 20, 0.04);
+      box-shadow: 0 6px 20px rgba(24, 32, 26, 0.04);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -359,8 +398,8 @@
     }
 
     .tag.accent {
-      background: var(--wood-soft);
-      color: var(--wood);
+      background: var(--bronze-soft);
+      color: var(--bronze);
     }
 
     .card h3 {
@@ -387,11 +426,12 @@
 
     .feature-panel.dark {
       background: var(--forest);
-      color: #f4f1ea;
+      color: #f5f2eb;
+      border-color: rgba(154, 116, 69, 0.45);
     }
 
     .feature-panel.dark .eyebrow {
-      color: #d9b89c;
+      color: #d6b68a;
     }
 
     .feature-panel.dark h2,
@@ -400,7 +440,7 @@
     }
 
     .feature-panel.dark p {
-      color: rgba(244, 241, 234, 0.88);
+      color: rgba(245, 242, 235, 0.89);
     }
 
     .specs-grid {
@@ -484,7 +524,7 @@
     }
 
     @media (max-width: 980px) {
-      .grid-3, .grid-5, .specs-grid {
+      .grid-3, .grid-5, .specs-grid, .location-grid {
         grid-template-columns: repeat(2, 1fr);
       }
       .hero-content, .feature-panel, .grid-2 {
@@ -499,10 +539,10 @@
       nav {
         display: none;
       }
-      .grid-3, .grid-5, .specs-grid {
+      .grid-3, .grid-5, .specs-grid, .location-grid {
         grid-template-columns: 1fr;
       }
-      .hero-content, .card, .feature-panel, .cta-banner {
+      .hero-content, .card, .feature-panel, .cta-banner, .location-card {
         padding: 20px;
       }
     }
@@ -513,11 +553,11 @@
     <div class="container nav-wrap">
       <a href="index.html" class="brand">
         <svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="Two Roots logo">
-          <circle cx="32" cy="32" r="32" fill="#1f3d2b" />
+          <circle cx="32" cy="32" r="32" fill="#1b3426" />
           <path
             d="M32 48V24M32 33c-6 0-11-4-13-10M32 31c6-1 11-5 13-11M32 39c-4 3-7 6-9 10M32 39c4 3 7 6 9 10"
             fill="none"
-            stroke="#f4f1ea"
+            stroke="#f5f2eb"
             stroke-width="2.6"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -531,6 +571,7 @@
 
       <nav>
         <a href="index.html" data-i18n="navHome">მთავარი</a>
+        <a href="#location" data-i18n="navLocation">რატომ ნატახტარი</a>
         <a href="#retail" data-i18n="navRetail">კომერციული სივრცეები</a>
         <a href="#cafe" data-i18n="navCafe">კაფე</a>
         <a href="#hotel" data-i18n="navHotel">სასტუმრო</a>
@@ -554,6 +595,7 @@
         <div class="hero-card">
           <div class="hero-media">
             <img
+              id="commercialHeroImg"
               src="Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg"
               alt="Two Roots Natakhtari architectural render"
             />
@@ -580,6 +622,36 @@
       </div>
     </section>
 
+    <!-- Strategic Location -->
+    <section id="location">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="locEyebrow">ლოკაციის უპირატესობები</span>
+          <h2 data-i18n="locTitle">რატომ ნატახტარი — სტრატეგიული მდებარეობა</h2>
+          <p data-i18n="locSub">
+            ნატახტარი (მცხეთის მუნიციპალიტეტი, საქართველო) მდებარეობს ცენტრალური მაგისტრალის პირდაპირ ფასადზე, ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ — დაახლოებით 17 კმ საავტომობილო მანძილზე თბილისი მოლიდან.
+          </p>
+        </div>
+
+        <div class="location-card">
+          <div class="location-grid">
+            <div class="location-item">
+              <h3 data-i18n="liCorridorTitle">S3 სატრანსპორტო დერეფანი</h3>
+              <p data-i18n="liCorridorDesc">დაკავშირებულია საქართველოს სამხედრო გზის (S3) დერეფანთან გუდაურის, ყაზბეგისა და ზემო ლარსის სასაზღვრო გამშვები პუნქტის მიმართულებით.</p>
+            </div>
+            <div class="location-item">
+              <h3 data-i18n="liAirportTitle">ნატახტრის აეროდრომი (UGSA)</h3>
+              <p data-i18n="liAirportDesc">ნატახტრის აეროდრომი (UGSA) მდებარეობს სიახლოვეს როგორც ლოკაციის დამატებითი უპირატესობა.</p>
+            </div>
+            <div class="location-item">
+              <h3 data-i18n="liSpecsTitle">ფასადი, მიწა და კომუნიკაციები</h3>
+              <p data-i18n="liSpecsDesc">პირდაპირი ფასადი ცენტრალურ გზაზე (24 მ), 820 მ² არასასოფლო-სამეურნეო მიწა; სამფაზიანი ელექტროენერგია, წყალი და ბუნებრივი აირი მიყვანილია, მრიცხველები დამონტაჟებულია.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- A. Commercial Retail Spaces -->
     <section id="retail">
       <div class="container">
@@ -593,19 +665,19 @@
           <article class="card">
             <span class="tag" data-i18n="driveTag">Drive • 20 მ²</span>
             <h3 data-i18n="driveTitle">Drive — 20 მ²</h3>
-            <p data-i18n="driveDesc">გზისპირა Drive-through კომერციული სივრცე. შესაფერისია სწრაფი მომსახურების კონცეფციებისა და Takeaway ბიზნესისთვის.</p>
+            <p data-i18n="driveDesc">გზისპირა Drive-through კომერციული სივრცე, რომელიც შესაფერისია სწრაფი მომსახურების კონცეფციებისა და Takeaway ფორმატისთვის.</p>
           </article>
 
           <article class="card">
             <span class="tag accent" data-i18n="shopTag">გასაქირავებელი • 18 მ²</span>
             <h3 data-i18n="shopTitle">კომერციული მაღაზია — 18 მ²</h3>
-            <p data-i18n="shopDesc">ხელმისაწვდომია გრძელვადიანი იჯარით. შესაფერისია საცალო ვაჭრობის, სერვისების, აფთიაქის ან სხვა კომერციული საქმიანობისთვის.</p>
+            <p data-i18n="shopDesc">ხელმისაწვდომია გრძელვადიანი იჯარით; შესაფერისია საცალო ვაჭრობის, სერვისების, აფთიაქის ან სხვა კომერციული საქმიანობისთვის.</p>
           </article>
 
           <article class="card">
             <span class="tag" data-i18n="petTag">არსებული ერთეული • 22 მ²</span>
             <h3 data-i18n="petTitle">ცხოველების მაღაზია — 22 მ²</h3>
-            <p data-i18n="petDesc">არსებული კომერციული ერთეული ტერიტორიაზე. არ არის გამოცხადებული როგორც თავისუფალი გასაქირავებელი ფართი.</p>
+            <p data-i18n="petDesc">არსებული კომერციული ერთეული ტერიტორიაზე; არ არის გამოცხადებული თავისუფალ გასაქირავებელ ფართად.</p>
           </article>
         </div>
       </div>
@@ -619,7 +691,7 @@
             <span class="eyebrow" data-i18n="cafeEyebrow">B. Two Roots Café</span>
             <h2 data-i18n="cafeTitle">კაფესა და კვების სერვისის განვითარების შესაძლებლობა</h2>
             <p data-i18n="cafeDesc">
-              კაფე განლაგებულია Drive ერთეულის უკან და გვერდით, გაზონის მიმართულებით გადაჭიმულ სივრცეში. პროექტი წარმოდგენილია როგორც კაფესა და კვების სერვისის განვითარების შესაძლებლობა და ამჟამად იმყოფება განვითარების/განახლების ეტაპზე — ჯერ არ ფუნქციონირებს როგორც ღია კაფე.
+              კაფე განლაგებულია Drive ერთეულის უკან და გვერდით, გაზონის მიმართულებით გადაჭიმულ სივრცეში. პროექტი წარმოდგენილია როგორც კაფესა და კვების სერვისის განვითარების შესაძლებლობა და ამჟამად განახლების/განვითარების ეტაპზეა — ჯერ არ ფუნქციონირებს როგორც ღია კაფე.
             </p>
           </div>
           <div class="card-media">
@@ -637,7 +709,7 @@
             <span class="eyebrow" data-i18n="hotelEyebrow">C. სტუმარმასპინძლობა • 6-ნომრიანი სასტუმრო</span>
             <h2 data-i18n="hotelTitle">შიდა ეზოს განთავსების კონცეფცია</h2>
             <p data-i18n="hotelDesc">
-              შიდა ეზოში განთავსებულია სამი არსებული საცხოვრებელი კოტეჯი — სულ 6 სასტუმრო ნომრით. ობიექტი ამჟამად გადის განახლების/განვითარების ეტაპს და არ ფუნქციონირებს როგორც უკვე მოქმედი სასტუმრო.
+              შიდა ეზოში განთავსებულია სამი არსებული საცხოვრებელი კოტეჯი — სულ 6 სასტუმრო ნომრით. ობიექტი ამჟამად განახლების/განვითარების პროცესშია და არ ფუნქციონირებს როგორც მოქმედი სასტუმრო.
             </p>
           </div>
           <div class="grid-2">
@@ -659,41 +731,41 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow" data-i18n="partEyebrow">პარტნიორობა და ინვესტიცია</span>
-          <h2 data-i18n="partTitle">თანამშრომლობის ფორმატები</h2>
+          <h2 data-i18n="partTitle">ბიზნეს-პარტნიორობის შესაძლებლობები</h2>
           <p data-i18n="partSub">
-            მივესალმებით რეალისტურ წინადადებებს — პირობები განიხილება პირდაპირ. საიტზე არ ქვეყნდება საიჯარო ტარიფები, საინვესტიციო თანხები, პროგნოზირებული მოგება ან გარანტირებული შემოსავალი.
+            ღია ვართ გრძელვადიანი მოიჯარეების, ბრენდების, ოპერაციული პარტნიორებისა და ინვესტორების წინადადებებისთვის. პირობები განიხილება პირდაპირ.
           </p>
         </div>
 
         <div class="grid-5">
           <article class="card">
             <span class="tag accent" data-i18n="p1Tag">იჯარა</span>
-            <h3 data-i18n="p1Title">კომერციული იჯარა</h3>
-            <p data-i18n="p1Desc">გრძელვადიანი საიჯარო შეთავაზებები კომერციული ფართებისთვის შეთანხმებული პირობებით.</p>
+            <h3 data-i18n="p1Title">გრძელვადიანი კომერციული მოიჯარეები</h3>
+            <p data-i18n="p1Desc">გრძელვადიანი საიჯარო შეთავაზებები 18 მ² კომერციული ფართისთვის შეთანხმებული პირობებით.</p>
           </article>
 
           <article class="card">
             <span class="tag" data-i18n="p2Tag">ბრენდები</span>
-            <h3 data-i18n="p2Title">ბრენდებთან თანამშრომლობა</h3>
-            <p data-i18n="p2Desc">თანამშრომლობა ადგილობრივ და საერთაშორისო ბრენდებთან, ფრენჩაიზებთან და მიმწოდებლებთან.</p>
+            <h3 data-i18n="p2Title">ადგილობრივი და საერთაშორისო ბრენდები</h3>
+            <p data-i18n="p2Desc">თანამშრომლობა სავაჭრო ბრენდებთან, ფრენჩაიზებთან, სერვისის ქსელებთან და მიმწოდებლებთან.</p>
           </article>
 
           <article class="card">
             <span class="tag" data-i18n="p3Tag">ოპერაციები</span>
             <h3 data-i18n="p3Title">ოპერაციული პარტნიორობა</h3>
-            <p data-i18n="p3Desc">ერთობლივი მართვა და ყოველდღიური ოპერაციების განვითარება ტრასისპირა ზონებში.</p>
+            <p data-i18n="p3Desc">ერთობლივი მართვა და ყოველდღიური ოპერაციების განვითარება ტრასისპირა სავაჭრო და Drive ზონებში.</p>
           </article>
 
           <article class="card">
-            <span class="tag accent" data-i18n="p4Tag">კაფე</span>
-            <h3 data-i18n="p4Title">კაფეს განვითარების პარტნიორობა</h3>
+            <span class="tag accent" data-i18n="p4Tag">კაფე • განვითარებაში</span>
+            <h3 data-i18n="p4Title">კაფესა და რესტორნის ოპერატორები</h3>
             <p data-i18n="p4Desc">პარტნიორობა Two Roots Café-ის კონცეფციის დასრულების, აღჭურვისა და გაშვების მიმართულებით.</p>
           </article>
 
           <article class="card">
-            <span class="tag accent" data-i18n="p5Tag">სასტუმრო</span>
-            <h3 data-i18n="p5Title">სასტუმროს განვითარება და ინვესტიცია</h3>
-            <p data-i18n="p5Desc">ინვესტიცია და პარტნიორობა 6-ნომრიანი სასტუმროს განახლებისა და განვითარების პროცესში.</p>
+            <span class="tag accent" data-i18n="p5Tag">სასტუმრო • განვითარებაში</span>
+            <h3 data-i18n="p5Title">სასტუმროს მართვა და სტრატეგიული პარტნიორები</h3>
+            <p data-i18n="p5Desc">მართვის პარტნიორობა და ინვესტიცია 6-ნომრიანი სასტუმროს განახლებისა და განვითარების პროცესში.</p>
           </article>
         </div>
       </div>
@@ -801,6 +873,7 @@
         pageTitle: "Two Roots ნატახტარი — კომერციული შეთავაზება",
         brandSub: "მცხეთა, ნატახტარი • ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ",
         navHome: "მთავარი",
+        navLocation: "რატომ ნატახტარი",
         navRetail: "კომერციული სივრცეები",
         navCafe: "კაფე",
         navHotel: "სასტუმრო",
@@ -814,46 +887,55 @@
         ctaEmail: "ელ-ფოსტის გაგზავნა",
         ctaHome: "მთავარ გვერდზე დაბრუნება",
         btnMaps: "Google Maps",
+        locEyebrow: "ლოკაციის უპირატესობები",
+        locTitle: "რატომ ნატახტარი — სტრატეგიული მდებარეობა",
+        locSub: "ნატახტარი (მცხეთის მუნიციპალიტეტი, საქართველო) მდებარეობს ცენტრალური მაგისტრალის პირდაპირ ფასადზე, ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ — დაახლოებით 17 კმ საავტომობილო მანძილზე თბილისი მოლიდან.",
+        liCorridorTitle: "S3 სატრანსპორტო დერეფანი",
+        liCorridorDesc: "დაკავშირებულია საქართველოს სამხედრო გზის (S3) დერეფანთან გუდაურის, ყაზბეგისა და ზემო ლარსის სასაზღვრო გამშვები პუნქტის მიმართულებით.",
+        liAirportTitle: "ნატახტრის აეროდრომი (UGSA)",
+        liAirportDesc: "ნატახტრის აეროდრომი (UGSA) მდებარეობს სიახლოვეს როგორც ლოკაციის დამატებითი უპირატესობა.",
+        liSpecsTitle: "ფასადი, მიწა და კომუნიკაციები",
+        liSpecsDesc: "პირდაპირი ფასადი ცენტრალურ გზაზე (24 მ), 820 მ² არასასოფლო-სამეურნეო მიწა; სამფაზიანი ელექტროენერგია, წყალი და ბუნებრივი აირი მიყვანილია, მრიცხველები დამონტაჟებულია.",
         retailEyebrow: "A. კომერციული სავაჭრო სივრცეები",
         retailTitle: "კომერციული ფართები ტრასისპირა ფასადზე",
         retailSub: "არსებული არქიტექტურული განლაგების მიხედვით წარმოდგენილი სავაჭრო და სერვისის ერთეულები.",
         driveTag: "Drive • 20 მ²",
         driveTitle: "Drive — 20 მ²",
-        driveDesc: "გზისპირა Drive-through კომერციული სივრცე. შესაფერისია სწრაფი მომსახურების კონცეფციებისა და Takeaway ბიზნესისთვის.",
+        driveDesc: "გზისპირა Drive-through კომერციული სივრცე, რომელიც შესაფერისია სწრაფი მომსახურების კონცეფციებისა და Takeaway ფორმატისთვის.",
         shopTag: "გასაქირავებელი • 18 მ²",
         shopTitle: "კომერციული მაღაზია — 18 მ²",
-        shopDesc: "ხელმისაწვდომია გრძელვადიანი იჯარით. შესაფერისია საცალო ვაჭრობის, სერვისების, აფთიაქის ან სხვა კომერციული საქმიანობისთვის.",
+        shopDesc: "ხელმისაწვდომია გრძელვადიანი იჯარით; შესაფერისია საცალო ვაჭრობის, სერვისების, აფთიაქის ან სხვა კომერციული საქმიანობისთვის.",
         petTag: "არსებული ერთეული • 22 მ²",
         petTitle: "ცხოველების მაღაზია — 22 მ²",
-        petDesc: "არსებული კომერციული ერთეული ტერიტორიაზე. არ არის გამოცხადებული როგორც თავისუფალი გასაქირავებელი ფართი.",
+        petDesc: "არსებული კომერციული ერთეული ტერიტორიაზე; არ არის გამოცხადებული თავისუფალ გასაქირავებელ ფართად.",
         cafeEyebrow: "B. Two Roots Café",
         cafeTitle: "კაფესა და კვების სერვისის განვითარების შესაძლებლობა",
-        cafeDesc: "კაფე განლაგებულია Drive ერთეულის უკან და გვერდით, გაზონის მიმართულებით გადაჭიმულ სივრცეში. პროექტი წარმოდგენილია როგორც კაფესა და კვების სერვისის განვითარების შესაძლებლობა და ამჟამად იმყოფება განვითარების/განახლების ეტაპზე — ჯერ არ ფუნქციონირებს როგორც ღია კაფე.",
+        cafeDesc: "კაფე განლაგებულია Drive ერთეულის უკან და გვერდით, გაზონის მიმართულებით გადაჭიმულ სივრცეში. პროექტი წარმოდგენილია როგორც კაფესა და კვების სერვისის განვითარების შესაძლებლობა და ამჟამად განახლების/განვითარების ეტაპზეა — ჯერ არ ფუნქციონირებს როგორც ღია კაფე.",
         hotelEyebrow: "C. სტუმარმასპინძლობა • 6-ნომრიანი სასტუმრო",
         hotelTitle: "შიდა ეზოს განთავსების კონცეფცია",
-        hotelDesc: "შიდა ეზოში განთავსებულია სამი არსებული საცხოვრებელი კოტეჯი — სულ 6 სასტუმრო ნომრით. ობიექტი ამჟამად გადის განახლების/განვითარების ეტაპს და არ ფუნქციონირებს როგორც უკვე მოქმედი სასტუმრო.",
+        hotelDesc: "შიდა ეზოში განთავსებულია სამი არსებული საცხოვრებელი კოტეჯი — სულ 6 სასტუმრო ნომრით. ობიექტი ამჟამად განახლების/განვითარების პროცესშია და არ ფუნქციონირებს როგორც მოქმედი სასტუმრო.",
         hotelStat1Val: "3 კოტეჯი",
         hotelStat1Lbl: "არსებული საცხოვრებელი კოტეჯი შიდა ეზოში.",
         hotelStat2Val: "6 ნომერი",
         hotelStat2Lbl: "სულ 6 სასტუმრო ნომერი განახლების პროცესში.",
         partEyebrow: "პარტნიორობა და ინვესტიცია",
-        partTitle: "თანამშრომლობის ფორმატები",
-        partSub: "მივესალმებით რეალისტურ წინადადებებს — პირობები განიხილება პირდაპირ. საიტზე არ ქვეყნდება საიჯარო ტარიფები, საინვესტიციო თანხები, პროგნოზირებული მოგება ან გარანტირებული შემოსავალი.",
+        partTitle: "ბიზნეს-პარტნიორობის შესაძლებლობები",
+        partSub: "ღია ვართ გრძელვადიანი მოიჯარეების, ბრენდების, ოპერაციული პარტნიორებისა და ინვესტორების წინადადებებისთვის. პირობები განიხილება პირდაპირ.",
         p1Tag: "იჯარა",
-        p1Title: "კომერციული იჯარა",
-        p1Desc: "გრძელვადიანი საიჯარო შეთავაზებები კომერციული ფართებისთვის შეთანხმებული პირობებით.",
+        p1Title: "გრძელვადიანი კომერციული მოიჯარეები",
+        p1Desc: "გრძელვადიანი საიჯარო შეთავაზებები 18 მ² კომერციული ფართისთვის შეთანხმებული პირობებით.",
         p2Tag: "ბრენდები",
-        p2Title: "ბრენდებთან თანამშრომლობა",
-        p2Desc: "თანამშრომლობა ადგილობრივ და საერთაშორისო ბრენდებთან, ფრენჩაიზებთან და მიმწოდებლებთან.",
+        p2Title: "ადგილობრივი და საერთაშორისო ბრენდები",
+        p2Desc: "თანამშრომლობა სავაჭრო ბრენდებთან, ფრენჩაიზებთან, სერვისის ქსელებთან და მიმწოდებლებთან.",
         p3Tag: "ოპერაციები",
         p3Title: "ოპერაციული პარტნიორობა",
-        p3Desc: "ერთობლივი მართვა და ყოველდღიური ოპერაციების განვითარება ტრასისპირა ზონებში.",
-        p4Tag: "კაფე",
-        p4Title: "კაფეს განვითარების პარტნიორობა",
+        p3Desc: "ერთობლივი მართვა და ყოველდღიური ოპერაციების განვითარება ტრასისპირა სავაჭრო და Drive ზონებში.",
+        p4Tag: "კაფე • განვითარებაში",
+        p4Title: "კაფესა და რესტორნის ოპერატორები",
         p4Desc: "პარტნიორობა Two Roots Café-ის კონცეფციის დასრულების, აღჭურვისა და გაშვების მიმართულებით.",
-        p5Tag: "სასტუმრო",
-        p5Title: "სასტუმროს განვითარება და ინვესტიცია",
-        p5Desc: "ინვესტიცია და პარტნიორობა 6-ნომრიანი სასტუმროს განახლებისა და განვითარების პროცესში.",
+        p5Tag: "სასტუმრო • განვითარებაში",
+        p5Title: "სასტუმროს მართვა და სტრატეგიული პარტნიორები",
+        p5Desc: "მართვის პარტნიორობა და ინვესტიცია 6-ნომრიანი სასტუმროს განახლებისა და განვითარების პროცესში.",
         infoEyebrow: "ტექნიკური ინფორმაცია",
         infoTitle: "ობიექტის მონაცემები და მდებარეობა",
         infoSub: "ნატახტარი, მცხეთის მუნიციპალიტეტი, საქართველო — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ.",
@@ -885,6 +967,7 @@
         pageTitle: "Two Roots Natakhtari — Commercial Opportunities",
         brandSub: "Mtskheta, Natakhtari • Opposite Lukoil Gas Station",
         navHome: "Home",
+        navLocation: "Why Natakhtari",
         navRetail: "Retail Spaces",
         navCafe: "Café",
         navHotel: "Hotel",
@@ -898,6 +981,15 @@
         ctaEmail: "Send an Email",
         ctaHome: "Return to Homepage",
         btnMaps: "Google Maps",
+        locEyebrow: "Location Advantages",
+        locTitle: "Why Natakhtari — Strategic Location",
+        locSub: "Natakhtari (Mtskheta Municipality, Georgia) sits directly on the central highway opposite the Lukoil petrol station — approximately 17 km by road from Tbilisi Mall.",
+        liCorridorTitle: "S3 Transport Corridor",
+        liCorridorDesc: "Connected to the Georgian Military Highway (S3) transport corridor toward Gudauri, Kazbegi, and the Upper Lars border crossing.",
+        liAirportTitle: "Natakhtari Aerodrome (UGSA)",
+        liAirportDesc: "Natakhtari Aerodrome (UGSA) is nearby as a regional location advantage.",
+        liSpecsTitle: "Frontage, Land & Utilities",
+        liSpecsDesc: "24 m direct highway frontage on 820 m² non-agricultural land; three-phase electricity, water, and natural gas connected with meters installed.",
         retailEyebrow: "A. Commercial Retail Spaces",
         retailTitle: "Roadside Retail & Service Units",
         retailSub: "Commercial spaces presented strictly according to the existing site layout.",
@@ -906,38 +998,38 @@
         driveDesc: "Roadside drive-through commercial space suitable for quick-service concepts and takeaway businesses.",
         shopTag: "Long-Term Lease • 18 m²",
         shopTitle: "Commercial Shop — 18 m²",
-        shopDesc: "Available for long-term lease. Suitable for retail, services, pharmacy, or other commercial activities.",
+        shopDesc: "Available for long-term lease; suitable for retail, services, pharmacy, or other commercial activities.",
         petTag: "Existing Unit • 22 m²",
         petTitle: "Pet Shop — 22 m²",
-        petDesc: "Presented as an existing commercial unit on site. Not advertised as available for lease.",
+        petDesc: "Existing commercial unit on site; not advertised as vacant for lease.",
         cafeEyebrow: "B. Two Roots Café",
         cafeTitle: "Café & Food-Service Development Opportunity",
-        cafeDesc: "Positioned behind and alongside the Drive unit, in the area extending toward the lawn. Presented as a café and food-service development opportunity, currently in the development/renovation stage and not yet operating as an open café.",
+        cafeDesc: "Positioned behind and alongside the Drive unit toward the lawn. Presented as a café and food-service development opportunity, currently under renovation/development and not yet operating as an open café.",
         hotelEyebrow: "C. Hospitality • Six-Room Hotel",
         hotelTitle: "Inner Courtyard Accommodation Concept",
-        hotelDesc: "Three existing accommodation cottages totaling six hotel rooms in the inner courtyard. Currently undergoing renovation/development; not yet operational.",
+        hotelDesc: "Three existing cottages totaling six hotel rooms in the inner courtyard. Currently undergoing renovation/development; not yet operational.",
         hotelStat1Val: "3 Cottages",
         hotelStat1Lbl: "Existing accommodation cottages in the inner courtyard.",
         hotelStat2Val: "6 Rooms",
         hotelStat2Lbl: "Six hotel rooms in total under renovation.",
         partEyebrow: "Partnership & Investment",
-        partTitle: "Collaboration Tracks",
-        partSub: "Proposals are welcome and terms can be discussed directly. No rental prices, investment amounts, projected profits, or guaranteed returns are published.",
+        partTitle: "Business Partnership Opportunities",
+        partSub: "Open to long-term tenants, brands, operational partners, and investors. Terms are discussed directly.",
         p1Tag: "Leasing",
-        p1Title: "Commercial Leasing",
-        p1Desc: "Long-term leasing discussions for commercial spaces on mutually agreed terms.",
+        p1Title: "Long-Term Commercial Tenants",
+        p1Desc: "Long-term leasing discussions for the 18 m² commercial shop on mutually agreed terms.",
         p2Tag: "Brands",
-        p2Title: "Brand Cooperation",
-        p2Desc: "Cooperation with domestic and international brands, concepts, and suppliers.",
+        p2Title: "Local & International Brands",
+        p2Desc: "Cooperation with retail brands, franchises, service operators, and suppliers.",
         p3Tag: "Operations",
         p3Title: "Operational Partnership",
-        p3Desc: "Joint management and operational execution for roadside retail and service units.",
-        p4Tag: "Café",
-        p4Title: "Café Development Partnership",
-        p4Desc: "Partnership to complete, fit out, and launch the Two Roots Café development opportunity.",
-        p5Tag: "Hotel",
-        p5Title: "Hotel Development & Investment",
-        p5Desc: "Investment and development partnership for renovating and launching the six-room hotel.",
+        p3Desc: "Joint management and execution across the roadside commercial and Drive zones.",
+        p4Tag: "Café • In Development",
+        p4Title: "Café & Restaurant Operators",
+        p4Desc: "Partnership to complete, fit out, and launch the Two Roots Café concept.",
+        p5Tag: "Hotel • In Development",
+        p5Title: "Hotel Management & Strategic Partners",
+        p5Desc: "Management partnership and investment for renovating and launching the six-room hotel.",
         infoEyebrow: "Property Information",
         infoTitle: "Technical Specifications & Location",
         infoSub: "Natakhtari, Mtskheta Municipality, Georgia — opposite the Lukoil petrol station.",
@@ -969,6 +1061,7 @@
         pageTitle: "Two Roots ناتاختاري — الفرص التجارية",
         brandSub: "متسخيتا، ناتاختاري • مقابل محطة وقود لوك أويل",
         navHome: "الرئيسية",
+        navLocation: "لماذا ناتاختاري",
         navRetail: "المساحات التجارية",
         navCafe: "المقهى",
         navHotel: "الفندق",
@@ -982,6 +1075,15 @@
         ctaEmail: "إرسال بريد إلكتروني",
         ctaHome: "العودة إلى الصفحة الرئيسية",
         btnMaps: "خرائط جوجل",
+        locEyebrow: "مزايا الموقع",
+        locTitle: "لماذا ناتاختاري — الموقع الاستراتيجي",
+        locSub: "تقع ناتاختاري (بلدية متسخيتا، جورجيا) على واجهة الطريق الرئيسي مقابل محطة وقود لوك أويل — على بُعد نحو 17 كم براً من تبليسي مول.",
+        liCorridorTitle: "ممر النقل S3",
+        liCorridorDesc: "مرتبطة بممر الطريق العسكري الجورجي (S3) باتجاه غودوري وكازبيغي ومعبر لارس العلوي الحدودي.",
+        liAirportTitle: "مطار ناتاختاري (UGSA)",
+        liAirportDesc: "يقع مطار ناتاختاري (UGSA) بالقرب من الموقع كميزة إقليمية.",
+        liSpecsTitle: "الواجهة والأرض والمرافق",
+        liSpecsDesc: "واجهة مباشرة 24 م على أرض غير زراعية 820 م²؛ كهرباء ثلاثية الطور ومياه وغاز طبيعي موصلة مع عدادات مركبة.",
         retailEyebrow: "أ. المساحات التجارية للتجزئة",
         retailTitle: "وحدات تجارية وخدمية على الطريق",
         retailSub: "المساحات المعروضة مطابقة للمخطط الفعلي للموقع.",
@@ -990,38 +1092,38 @@
         driveDesc: "مساحة تجارية للخدمة السريعة من السيارة (Drive-through)، مناسبة لمفاهيم الخدمة السريعة والطلبات الخارجية.",
         shopTag: "إيجار طويل الأجل • 18 م²",
         shopTitle: "محل تجاري — 18 م²",
-        shopDesc: "متاح للإيجار طويل الأجل. مناسب للتجزئة أو الخدمات أو الصيدلية أو الأنشطة التجارية الأخرى.",
+        shopDesc: "متاح للإيجار طويل الأجل؛ مناسب للتجزئة أو الخدمات أو الصيدلية أو الأنشطة التجارية الأخرى.",
         petTag: "وحدة قائمة • 22 م²",
         petTitle: "متجر الحيوانات الأليفة — 22 م²",
-        petDesc: "وحدة تجارية قائمة في الموقع. لا يُعلن عنها كمتاحة للإيجار.",
+        petDesc: "وحدة تجارية قائمة في الموقع؛ لا يُعلن عنها كشاغرة للإيجار.",
         cafeEyebrow: "ب. مقهى Two Roots",
         cafeTitle: "فرصة تطوير المقهى والخدمات الغذائية",
-        cafeDesc: "يقع خلف وبجانب وحدة Drive في المساحة الممتدة نحو العشب. يُعرض كفرصة لتطوير المقهى والخدمات الغذائية وهو حالياً في مرحلة التطوير/التجديد وليس مفتوحاً للتشغيل بعد.",
+        cafeDesc: "يقع خلف وبجانب وحدة Drive نحو العشب. يُعرض كفرصة لتطوير المقهى وهو حالياً قيد التجديد/التطوير وليس مفتوحاً للتشغيل بعد.",
         hotelEyebrow: "ج. الضيافة • فندق من 6 غرف",
         hotelTitle: "مفهوم الإقامة في الفناء الداخلي",
-        hotelDesc: "ثلاثة أكواخ سكنية قائمة بإجمالي 6 غرف فندقية في الفناء الداخلي. يخضع حالياً للتجديد/التطوير ولا يعمل كفندق مفتوح بعد.",
+        hotelDesc: "ثلاثة أكواخ قائمة بإجمالي 6 غرف فندقية في الفناء الداخلي. يخضع حالياً للتجديد/التطوير ولا يعمل كفندق مفتوح بعد.",
         hotelStat1Val: "3 أكواخ",
         hotelStat1Lbl: "أكواخ سكنية قائمة في الفناء الداخلي.",
         hotelStat2Val: "6 غرف",
         hotelStat2Lbl: "إجمالي 6 غرف فندقية قيد التجديد.",
         partEyebrow: "الشراكة والاستثمار",
-        partTitle: "مسارات التعاون",
-        partSub: "نرحب بالمقترحات ويمكن مناقشة الشروط مباشرة. لا يتم نشر أسعار إيجار أو مبالغ استثمار أو أرباح متوقعة أو عوائد مضمونة.",
+        partTitle: "فرص الشراكة التجارية",
+        partSub: "نرحب بالمستأجرين طويلي الأجل والعلامات التجارية والشركاء التشغيليين والمستثمرين. تُناقش الشروط مباشرة.",
         p1Tag: "تأجير",
-        p1Title: "التأجير التجاري",
-        p1Desc: "مناقشة عقود الإيجار طويلة الأجل للمساحات التجارية بشروط متفق عليها.",
+        p1Title: "مستأجرون تجاريون طويلو الأجل",
+        p1Desc: "مناقشة عقود الإيجار طويلة الأجل للمحل التجاري 18 م² بشروط متفق عليها.",
         p2Tag: "علامات تجارية",
-        p2Title: "التعاون مع العلامات التجارية",
-        p2Desc: "التعاون مع العلامات التجارية المحلية والدولية والمفاهيم والموردين.",
+        p2Title: "علامات تجارية محلية ودولية",
+        p2Desc: "التعاون مع علامات التجزئة والامتيازات ومشغلي الخدمات والموردين.",
         p3Tag: "تشغيل",
         p3Title: "الشراكة التشغيلية",
-        p3Desc: "إدارة وتشغيل مشترك للوحدات التجارية والخدمية على الطريق.",
-        p4Tag: "مقهى",
-        p4Title: "شراكة تطوير المقهى",
+        p3Desc: "إدارة وتشغيل مشترك للوحدات التجارية ومنطقة Drive على الطريق.",
+        p4Tag: "مقهى • قيد التطوير",
+        p4Title: "مشغلو المقاهي والمطاعم",
         p4Desc: "شراكة لاستكمال وتجهيز وإطلاق مقهى Two Roots.",
-        p5Tag: "فندق",
-        p5Title: "تطوير الفندق والاستثمار",
-        p5Desc: "استثمار وشراكة لتجديد وتشغيل الفندق المكون من 6 غرف.",
+        p5Tag: "فندق • قيد التطوير",
+        p5Title: "إدارة الفندق والشركاء الاستراتيجيون",
+        p5Desc: "شراكة إدارية واستثمار لتجديد وتشغيل الفندق المكون من 6 غرف.",
         infoEyebrow: "معلومات العقار",
         infoTitle: "المواصفات الفنية والموقع",
         infoSub: "ناتاختاري، بلدية متسخيتا، جورجيا — مقابل محطة وقود لوك أويل.",
@@ -1053,6 +1155,7 @@
         pageTitle: "Two Roots Натахтари — Коммерческие предложения",
         brandSub: "Мцхета, Натахтари • Напротив АЗС Лукойл",
         navHome: "Главная",
+        navLocation: "Почему Натахтари",
         navRetail: "Торговые площади",
         navCafe: "Кафе",
         navHotel: "Отель",
@@ -1066,6 +1169,15 @@
         ctaEmail: "Отправить email",
         ctaHome: "Вернуться на главную",
         btnMaps: "Google Maps",
+        locEyebrow: "Преимущества локации",
+        locTitle: "Почему Натахтари — стратегическое положение",
+        locSub: "Натахтари (Мцхетский муниципалитет, Грузия) расположено на прямом фасаде центральной трассы напротив АЗС Лукойл — около 17 км по автодороге от Tbilisi Mall.",
+        liCorridorTitle: "Транспортный коридор S3",
+        liCorridorDesc: "Связь с коридором Военно-Грузинской дороги (S3) в направлении Гудаури, Казбеги и пограничного перехода Верхний Ларс.",
+        liAirportTitle: "Аэродром Натахтари (UGSA)",
+        liAirportDesc: "Аэродром Натахтари (UGSA) находится поблизости как региональное преимущество.",
+        liSpecsTitle: "Фасад, земля и коммуникации",
+        liSpecsDesc: "Прямой фасад 24 м на участке 820 м² несельскохозяйственного назначения; трёхфазное электричество, вода и газ подведены, счётчики установлены.",
         retailEyebrow: "A. Коммерческие торговые площади",
         retailTitle: "Придорожные торговые и сервисные блоки",
         retailSub: "Площади представлены в соответствии с фактическим планом участка.",
@@ -1074,38 +1186,38 @@
         driveDesc: "Придорожный формат drive-through, подходящий для концепций быстрого обслуживания и takeaway.",
         shopTag: "Долгосрочная аренда • 18 м²",
         shopTitle: "Коммерческий магазин — 18 м²",
-        shopDesc: "Доступен для долгосрочной аренды. Подходит для ритейла, услуг, аптеки или другой коммерческой деятельности.",
+        shopDesc: "Доступен для долгосрочной аренды; подходит для ритейла, услуг, аптеки или другой коммерческой деятельности.",
         petTag: "Существующий блок • 22 м²",
         petTitle: "Зоомагазин — 22 м²",
-        petDesc: "Существующий коммерческий блок на территории. Не заявлен как свободный к аренде.",
+        petDesc: "Существующий коммерческий блок на территории; не заявлен как свободный к аренде.",
         cafeEyebrow: "B. Two Roots Café",
         cafeTitle: "Возможность развития кафе и формата питания",
-        cafeDesc: "Расположено за и рядом с блоком Drive в зоне, протянувшейся к газону. Представлено как возможность развития кафе и питания; сейчас находится на этапе обновления/развития и ещё не работает как открытое кафе.",
+        cafeDesc: "Расположено за и рядом с блоком Drive в сторону газона. Представлено как возможность развития кафе; сейчас идёт обновление/развитие и объект ещё не работает как открытое кафе.",
         hotelEyebrow: "C. Гостеприимство • Отель на 6 номеров",
         hotelTitle: "Концепция размещения во внутреннем дворе",
-        hotelDesc: "Три существующих коттеджа (всего 6 гостиничных номеров) во внутреннем дворе. Находится на этапе обновления/развития и ещё не введён в открытую эксплуатацию.",
+        hotelDesc: "Три существующих коттеджа (всего 6 номеров) во внутреннем дворе. Находится на этапе обновления/развития и ещё не введён в открытую эксплуатацию.",
         hotelStat1Val: "3 коттеджа",
         hotelStat1Lbl: "Существующие коттеджи во внутреннем дворе.",
         hotelStat2Val: "6 номеров",
         hotelStat2Lbl: "Всего 6 номеров в процессе обновления.",
         partEyebrow: "Партнёрство и инвестиции",
-        partTitle: "Форматы взаимодействия",
-        partSub: "Мы открыты к предложениям и обсуждаем условия напрямую. Ставки аренды, суммы инвестиций, прогнозы прибыли и гарантированная доходность не публикуются.",
+        partTitle: "Возможности бизнес-партнёрства",
+        partSub: "Открыты к предложениям долгосрочных арендаторов, брендов, операционных партнёров и инвесторов. Условия обсуждаются напрямую.",
         p1Tag: "Аренда",
-        p1Title: "Коммерческая аренда",
-        p1Desc: "Долгосрочная аренда коммерческих площадей на согласованных условиях.",
+        p1Title: "Долгосрочные коммерческие арендаторы",
+        p1Desc: "Долгосрочная аренда коммерческого магазина 18 м² на согласованных условиях.",
         p2Tag: "Бренды",
-        p2Title: "Сотрудничество с брендами",
-        p2Desc: "Взаимодействие с локальными и международными брендами, концепциями и поставщиками.",
+        p2Title: "Локальные и международные бренды",
+        p2Desc: "Взаимодействие с торговыми брендами, франшизами, сервисами и поставщиками.",
         p3Tag: "Операции",
         p3Title: "Операционное партнёрство",
-        p3Desc: "Совместное управление и развитие придорожных торговых и сервисных направлений.",
-        p4Tag: "Кафе",
-        p4Title: "Партнёрство по развитию кафе",
-        p4Desc: "Партнёрство для завершения, оснащения и запуска Two Roots Café.",
-        p5Tag: "Отель",
-        p5Title: "Развитие отеля и инвестиции",
-        p5Desc: "Инвестиции и партнёрство в обновлении и запуске отеля на 6 номеров.",
+        p3Desc: "Совместное управление и развитие придорожных торговых и Drive зон.",
+        p4Tag: "Кафе • Развитие",
+        p4Title: "Операторы кафе и ресторанов",
+        p4Desc: "Партнёрство по завершению, оснащению и запуску Two Roots Café.",
+        p5Tag: "Отель • Развитие",
+        p5Title: "Управление отелем и стратегические партнёры",
+        p5Desc: "Управленческое партнёрство и инвестиции в обновлении и запуске отеля на 6 номеров.",
         infoEyebrow: "Информация об объекте",
         infoTitle: "Технические характеристики и локация",
         infoSub: "Натахтари, муниципалитет Мцхета, Грузия — напротив АЗС Лукойл.",
@@ -1136,6 +1248,22 @@
     };
 
     const langButtons = document.querySelectorAll(".lang-btn");
+    const heroImg = document.getElementById("commercialHeroImg");
+    const heroFallbacks = [
+      "Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg",
+      "file_00000000a03091f6a3633b61bf132d4f.png",
+      "coffee.jpg"
+    ];
+    let heroFallbackIdx = 0;
+
+    if (heroImg) {
+      heroImg.addEventListener("error", () => {
+        heroFallbackIdx += 1;
+        if (heroFallbackIdx < heroFallbacks.length) {
+          heroImg.src = heroFallbacks[heroFallbackIdx];
+        }
+      });
+    }
 
     function applyLanguage(lang) {
       document.documentElement.lang = lang;
