@@ -279,6 +279,35 @@
       max-width: 780px;
     }
 
+    .layout-photo-slot {
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--stone);
+      max-width: 780px;
+    }
+
+    .layout-photo-slot img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .zone-photo-slot {
+      margin-top: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--stone);
+    }
+
+    .zone-photo-slot img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
     .layout-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -688,7 +717,12 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="layoutTitle">ტერიტორიის რეალური განლაგება</h2>
-          <p data-i18n="layoutSub">ყველა ზონა და შენობა განთავსებულია არსებული არქიტექტურული გეგმის მიხედვით — დამატებითი კოტეჯების გარეშე.</p>
+          <div class="layout-photo-slot">
+            <img
+              src="https://two-roots-mtskheta.github.io/two-roots-natakhtari-intl/Gemini_Generated_Image_c2vy5c2vy5c2vy5c.jpeg"
+              alt="Two Roots Natakhtari architectural render"
+            />
+          </div>
         </div>
 
         <div class="layout-box">
@@ -700,7 +734,13 @@
               </div>
               <div class="layout-zone">
                 <strong data-i18n="lzLeft2Title">Two Roots Café</strong>
-                <span data-i18n="lzLeft2Desc">განთავსებულია Drive-ის უკან და მის გვერდით, გაზონამდე არსებულ სივრცეში.</span>
+                <span data-i18n="lzLeft2Desc">განთავსებულია Drive-ის უკან და მის გვერდით,</span>
+                <div class="zone-photo-slot">
+                  <img
+                    src="https://two-roots-mtskheta.github.io/two-roots-natakhtari-intl/coffee.jpg"
+                    alt="Two Roots Café coffee"
+                  />
+                </div>
               </div>
             </div>
 
@@ -995,11 +1035,10 @@
         ctaMtskheta: "Two Roots მცხეთა",
         ctaIntl: "International Page",
         layoutTitle: "ტერიტორიის რეალური განლაგება",
-        layoutSub: "ყველა ზონა და შენობა განთავსებულია არსებული არქიტექტურული გეგმის მიხედვით — დამატებითი კოტეჯების გარეშე.",
         lzLeft1Title: "მარცხენა მხარე • Drive — 20 მ²",
         lzLeft1Desc: "სწრაფი მომსახურების Drive ზონა უშუალოდ წინა ფასადთან.",
         lzLeft2Title: "Two Roots Café",
-        lzLeft2Desc: "განთავსებულია Drive-ის უკან და მის გვერდით, გაზონამდე არსებულ სივრცეში.",
+        lzLeft2Desc: "განთავსებულია Drive-ის უკან და მის გვერდით,",
         lzCenterTitle: "შუა ნაწილი",
         lzCenterDesc: "მთავარი შესასვლელი გზის მხრიდან",
         lzCenterPath: "↓ შიდა ეზოსკენ მიმავალი გზა ↓",
@@ -1102,11 +1141,10 @@
         ctaMtskheta: "Two Roots Mtskheta",
         ctaIntl: "International Page",
         layoutTitle: "Actual Site Layout",
-        layoutSub: "All zones and buildings reflect the existing architectural plan — no additional cottages added.",
         lzLeft1Title: "Left Side • Drive — 20 m²",
         lzLeft1Desc: "Quick-service Drive unit positioned along the front facade.",
         lzLeft2Title: "Two Roots Café",
-        lzLeft2Desc: "Positioned behind and beside the Drive unit, before the lawn area.",
+        lzLeft2Desc: "Positioned behind and beside the Drive unit,",
         lzCenterTitle: "Center",
         lzCenterDesc: "Main entrance from the road",
         lzCenterPath: "↓ Access path to the inner courtyard ↓",
