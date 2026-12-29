@@ -54,7 +54,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -158,7 +157,6 @@
       color: #f5f2eb;
     }
 
-    /* Hero */
     .hero {
       padding: 34px 0 42px;
     }
@@ -278,6 +276,11 @@
       background: var(--forest-light);
     }
 
+    .btn-bronze {
+      background: var(--bronze);
+      color: #fcfbf8;
+    }
+
     .btn-whatsapp {
       background: var(--whatsapp);
       color: #fff;
@@ -308,7 +311,6 @@
       max-width: 840px;
     }
 
-    /* Strategic Location */
     .location-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -341,6 +343,72 @@
 
     .location-item p {
       font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .map-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--forest);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 22px;
+    }
+
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .map-frame-wrap {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--stone);
+      background: var(--bg-stone);
+      aspect-ratio: 16 / 8;
+      min-height: 320px;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .transport-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .transport-item {
+      background: var(--bg);
+      border: 1px solid var(--stone);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .transport-item .spec-label {
+      color: var(--bronze);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .transport-item h3 {
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .transport-item p {
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -524,7 +592,7 @@
     }
 
     @media (max-width: 980px) {
-      .grid-3, .grid-5, .specs-grid, .location-grid {
+      .grid-3, .grid-5, .specs-grid, .location-grid, .transport-grid {
         grid-template-columns: repeat(2, 1fr);
       }
       .hero-content, .feature-panel, .grid-2 {
@@ -539,11 +607,15 @@
       nav {
         display: none;
       }
-      .grid-3, .grid-5, .specs-grid, .location-grid {
+      .grid-3, .grid-5, .specs-grid, .location-grid, .transport-grid {
         grid-template-columns: 1fr;
       }
-      .hero-content, .card, .feature-panel, .cta-banner, .location-card {
+      .hero-content, .card, .feature-panel, .cta-banner, .location-card, .map-panel {
         padding: 20px;
+      }
+      .map-frame-wrap {
+        aspect-ratio: 4 / 3;
+        min-height: 260px;
       }
     }
   </style>
@@ -572,6 +644,7 @@
       <nav>
         <a href="index.html" data-i18n="navHome">მთავარი</a>
         <a href="#location" data-i18n="navLocation">რატომ ნატახტარი</a>
+        <a href="#map-directions" data-i18n="navMap">მდებარეობა და მიმართულება</a>
         <a href="#retail" data-i18n="navRetail">კომერციული სივრცეები</a>
         <a href="#cafe" data-i18n="navCafe">კაფე</a>
         <a href="#hotel" data-i18n="navHotel">სასტუმრო</a>
@@ -589,7 +662,6 @@
   </header>
 
   <main>
-    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <div class="hero-card">
@@ -622,7 +694,6 @@
       </div>
     </section>
 
-    <!-- Strategic Location -->
     <section id="location">
       <div class="container">
         <div class="section-head">
@@ -652,7 +723,61 @@
       </div>
     </section>
 
-    <!-- A. Commercial Retail Spaces -->
+    <section id="map-directions">
+      <div class="container">
+        <div class="map-panel">
+          <div class="map-header">
+            <div>
+              <span class="eyebrow" data-i18n="mapEyebrow">INTERACTIVE MAP • NATAKHTARI</span>
+              <h2 data-i18n="mapTitle">Find Two Roots — Location &amp; Directions</h2>
+              <p class="hero-desc" data-i18n="mapSub">
+                ნატახტარი, მცხეთის მუნიციპალიტეტი — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირე მხარეს.
+              </p>
+            </div>
+            <a
+              href="https://maps.app.goo.gl/v9o7KhTcNAdkNXRn7"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-bronze"
+              data-i18n="btnDirections"
+            >GET DIRECTIONS</a>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              title="Find Two Roots — Natakhtari Location & Directions"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Natakhtari,+Mtskheta+Municipality,+Georgia+opposite+Lukoil&output=embed"
+            ></iframe>
+          </div>
+
+          <div class="transport-grid">
+            <div class="transport-item">
+              <div class="spec-label" data-i18n="trMallLbl">საგზაო მარშრუტი</div>
+              <h3 data-i18n="trMallTitle">Tbilisi Mall</h3>
+              <p data-i18n="trMallDesc">დაახლოებით 17 კმ საგზაო მანძილი.</p>
+            </div>
+            <div class="transport-item">
+              <div class="spec-label" data-i18n="trAirportLbl">სიახლოვე</div>
+              <h3 data-i18n="trAirportTitle">Natakhtari Aerodrome</h3>
+              <p data-i18n="trAirportDesc">ნატახტრის აეროდრომი (UGSA).</p>
+            </div>
+            <div class="transport-item">
+              <div class="spec-label" data-i18n="trHighwayLbl">მაგისტრალი</div>
+              <h3 data-i18n="trHighwayTitle">Georgian Military Highway (S3)</h3>
+              <p data-i18n="trHighwayDesc">S3 სატრანსპორტო დერეფანი.</p>
+            </div>
+            <div class="transport-item">
+              <div class="spec-label" data-i18n="trNorthLbl">ჩრდილოეთის მიმართულება</div>
+              <h3 data-i18n="trNorthTitle">Gudauri, Kazbegi &amp; Upper Lars</h3>
+              <p data-i18n="trNorthDesc">გუდაური, ყაზბეგი და ზემო ლარსი.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="retail">
       <div class="container">
         <div class="section-head">
@@ -683,7 +808,6 @@
       </div>
     </section>
 
-    <!-- B. Two Roots Café -->
     <section id="cafe">
       <div class="container">
         <div class="feature-panel">
@@ -701,7 +825,6 @@
       </div>
     </section>
 
-    <!-- C. Hospitality — Six-Room Hotel -->
     <section id="hotel">
       <div class="container">
         <div class="feature-panel dark">
@@ -726,7 +849,6 @@
       </div>
     </section>
 
-    <!-- Partnership and Investment -->
     <section id="partnerships">
       <div class="container">
         <div class="section-head">
@@ -771,7 +893,6 @@
       </div>
     </section>
 
-    <!-- Property Technical Information -->
     <section id="property-info">
       <div class="container">
         <div class="section-head">
@@ -836,7 +957,6 @@
       </div>
     </section>
 
-    <!-- Contact & CTA -->
     <section id="contact-cta">
       <div class="container">
         <div class="cta-banner">
@@ -874,6 +994,7 @@
         brandSub: "მცხეთა, ნატახტარი • ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ",
         navHome: "მთავარი",
         navLocation: "რატომ ნატახტარი",
+        navMap: "მდებარეობა და მიმართულება",
         navRetail: "კომერციული სივრცეები",
         navCafe: "კაფე",
         navHotel: "სასტუმრო",
@@ -887,6 +1008,7 @@
         ctaEmail: "ელ-ფოსტის გაგზავნა",
         ctaHome: "მთავარ გვერდზე დაბრუნება",
         btnMaps: "Google Maps",
+        btnDirections: "GET DIRECTIONS",
         locEyebrow: "ლოკაციის უპირატესობები",
         locTitle: "რატომ ნატახტარი — სტრატეგიული მდებარეობა",
         locSub: "ნატახტარი (მცხეთის მუნიციპალიტეტი, საქართველო) მდებარეობს ცენტრალური მაგისტრალის პირდაპირ ფასადზე, ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირედ — დაახლოებით 17 კმ საავტომობილო მანძილზე თბილისი მოლიდან.",
@@ -896,6 +1018,21 @@
         liAirportDesc: "ნატახტრის აეროდრომი (UGSA) მდებარეობს სიახლოვეს როგორც ლოკაციის დამატებითი უპირატესობა.",
         liSpecsTitle: "ფასადი, მიწა და კომუნიკაციები",
         liSpecsDesc: "პირდაპირი ფასადი ცენტრალურ გზაზე (24 მ), 820 მ² არასასოფლო-სამეურნეო მიწა; სამფაზიანი ელექტროენერგია, წყალი და ბუნებრივი აირი მიყვანილია, მრიცხველები დამონტაჟებულია.",
+        mapEyebrow: "INTERACTIVE MAP • NATAKHTARI",
+        mapTitle: "Find Two Roots — Location & Directions",
+        mapSub: "ნატახტარი, მცხეთის მუნიციპალიტეტი — ლუკოილის ბენზინგასამართი სადგურის მოპირდაპირე მხარეს.",
+        trMallLbl: "საგზაო მარშრუტი",
+        trMallTitle: "Tbilisi Mall",
+        trMallDesc: "დაახლოებით 17 კმ საგზაო მანძილი.",
+        trAirportLbl: "სიახლოვე",
+        trAirportTitle: "Natakhtari Aerodrome",
+        trAirportDesc: "ნატახტრის აეროდრომი (UGSA).",
+        trHighwayLbl: "მაგისტრალი",
+        trHighwayTitle: "Georgian Military Highway (S3)",
+        trHighwayDesc: "S3 სატრანსპორტო დერეფანი.",
+        trNorthLbl: "ჩრდილოეთის მიმართულება",
+        trNorthTitle: "Gudauri, Kazbegi & Upper Lars",
+        trNorthDesc: "გუდაური, ყაზბეგი და ზემო ლარსი.",
         retailEyebrow: "A. კომერციული სავაჭრო სივრცეები",
         retailTitle: "კომერციული ფართები ტრასისპირა ფასადზე",
         retailSub: "არსებული არქიტექტურული განლაგების მიხედვით წარმოდგენილი სავაჭრო და სერვისის ერთეულები.",
@@ -968,6 +1105,7 @@
         brandSub: "Mtskheta, Natakhtari • Opposite Lukoil Gas Station",
         navHome: "Home",
         navLocation: "Why Natakhtari",
+        navMap: "Location & Directions",
         navRetail: "Retail Spaces",
         navCafe: "Café",
         navHotel: "Hotel",
@@ -981,6 +1119,7 @@
         ctaEmail: "Send an Email",
         ctaHome: "Return to Homepage",
         btnMaps: "Google Maps",
+        btnDirections: "GET DIRECTIONS",
         locEyebrow: "Location Advantages",
         locTitle: "Why Natakhtari — Strategic Location",
         locSub: "Natakhtari (Mtskheta Municipality, Georgia) sits directly on the central highway opposite the Lukoil petrol station — approximately 17 km by road from Tbilisi Mall.",
@@ -990,6 +1129,21 @@
         liAirportDesc: "Natakhtari Aerodrome (UGSA) is nearby as a regional location advantage.",
         liSpecsTitle: "Frontage, Land & Utilities",
         liSpecsDesc: "24 m direct highway frontage on 820 m² non-agricultural land; three-phase electricity, water, and natural gas connected with meters installed.",
+        mapEyebrow: "INTERACTIVE MAP • NATAKHTARI",
+        mapTitle: "Find Two Roots — Location & Directions",
+        mapSub: "Natakhtari, Mtskheta Municipality — opposite the Lukoil petrol station.",
+        trMallLbl: "Road Route",
+        trMallTitle: "Tbilisi Mall",
+        trMallDesc: "Approximately 17 km by road.",
+        trAirportLbl: "Nearby",
+        trAirportTitle: "Natakhtari Aerodrome",
+        trAirportDesc: "Natakhtari Aerodrome (UGSA).",
+        trHighwayLbl: "Corridor",
+        trHighwayTitle: "Georgian Military Highway (S3)",
+        trHighwayDesc: "S3 transport corridor.",
+        trNorthLbl: "Northern Direction",
+        trNorthTitle: "Gudauri, Kazbegi & Upper Lars",
+        trNorthDesc: "Gudauri, Kazbegi, and Upper Lars.",
         retailEyebrow: "A. Commercial Retail Spaces",
         retailTitle: "Roadside Retail & Service Units",
         retailSub: "Commercial spaces presented strictly according to the existing site layout.",
@@ -1062,6 +1216,7 @@
         brandSub: "متسخيتا، ناتاختاري • مقابل محطة وقود لوك أويل",
         navHome: "الرئيسية",
         navLocation: "لماذا ناتاختاري",
+        navMap: "الموقع والاتجاهات",
         navRetail: "المساحات التجارية",
         navCafe: "المقهى",
         navHotel: "الفندق",
@@ -1075,6 +1230,7 @@
         ctaEmail: "إرسال بريد إلكتروني",
         ctaHome: "العودة إلى الصفحة الرئيسية",
         btnMaps: "خرائط جوجل",
+        btnDirections: "GET DIRECTIONS",
         locEyebrow: "مزايا الموقع",
         locTitle: "لماذا ناتاختاري — الموقع الاستراتيجي",
         locSub: "تقع ناتاختاري (بلدية متسخيتا، جورجيا) على واجهة الطريق الرئيسي مقابل محطة وقود لوك أويل — على بُعد نحو 17 كم براً من تبليسي مول.",
@@ -1084,6 +1240,21 @@
         liAirportDesc: "يقع مطار ناتاختاري (UGSA) بالقرب من الموقع كميزة إقليمية.",
         liSpecsTitle: "الواجهة والأرض والمرافق",
         liSpecsDesc: "واجهة مباشرة 24 م على أرض غير زراعية 820 م²؛ كهرباء ثلاثية الطور ومياه وغاز طبيعي موصلة مع عدادات مركبة.",
+        mapEyebrow: "خريطة تفاعلية • ناتاختاري",
+        mapTitle: "Find Two Roots — Location & Directions",
+        mapSub: "ناتاختاري، بلدية متسخيتا — مقابل محطة وقود لوك أويل.",
+        trMallLbl: "مسار الطريق",
+        trMallTitle: "Tbilisi Mall",
+        trMallDesc: "نحو 17 كم براً.",
+        trAirportLbl: "بالقرب من",
+        trAirportTitle: "Natakhtari Aerodrome",
+        trAirportDesc: "مطار ناتاختاري (UGSA).",
+        trHighwayLbl: "الممر",
+        trHighwayTitle: "Georgian Military Highway (S3)",
+        trHighwayDesc: "ممر النقل S3.",
+        trNorthLbl: "الاتجاه الشمالي",
+        trNorthTitle: "Gudauri, Kazbegi & Upper Lars",
+        trNorthDesc: "غودوري وكازبيغي ولارس العلوي.",
         retailEyebrow: "أ. المساحات التجارية للتجزئة",
         retailTitle: "وحدات تجارية وخدمية على الطريق",
         retailSub: "المساحات المعروضة مطابقة للمخطط الفعلي للموقع.",
@@ -1156,6 +1327,7 @@
         brandSub: "Мцхета, Натахтари • Напротив АЗС Лукойл",
         navHome: "Главная",
         navLocation: "Почему Натахтари",
+        navMap: "Карта и маршрут",
         navRetail: "Торговые площади",
         navCafe: "Кафе",
         navHotel: "Отель",
@@ -1169,6 +1341,7 @@
         ctaEmail: "Отправить email",
         ctaHome: "Вернуться на главную",
         btnMaps: "Google Maps",
+        btnDirections: "GET DIRECTIONS",
         locEyebrow: "Преимущества локации",
         locTitle: "Почему Натахтари — стратегическое положение",
         locSub: "Натахтари (Мцхетский муниципалитет, Грузия) расположено на прямом фасаде центральной трассы напротив АЗС Лукойл — около 17 км по автодороге от Tbilisi Mall.",
@@ -1178,6 +1351,21 @@
         liAirportDesc: "Аэродром Натахтари (UGSA) находится поблизости как региональное преимущество.",
         liSpecsTitle: "Фасад, земля и коммуникации",
         liSpecsDesc: "Прямой фасад 24 м на участке 820 м² несельскохозяйственного назначения; трёхфазное электричество, вода и газ подведены, счётчики установлены.",
+        mapEyebrow: "ИНТЕРАКТИВНАЯ КАРТА • НАТАХТАРИ",
+        mapTitle: "Find Two Roots — Location & Directions",
+        mapSub: "Натахтари, муниципалитет Мцхета — напротив АЗС Лукойл.",
+        trMallLbl: "Маршрут",
+        trMallTitle: "Tbilisi Mall",
+        trMallDesc: "Около 17 км по дороге.",
+        trAirportLbl: "Рядом",
+        trAirportTitle: "Natakhtari Aerodrome",
+        trAirportDesc: "Аэродром Натахтари (UGSA).",
+        trHighwayLbl: "Магистраль",
+        trHighwayTitle: "Georgian Military Highway (S3)",
+        trHighwayDesc: "Коридор S3.",
+        trNorthLbl: "Северное направление",
+        trNorthTitle: "Gudauri, Kazbegi & Upper Lars",
+        trNorthDesc: "Гудаури, Казбеги и Верхний Ларс.",
         retailEyebrow: "A. Коммерческие торговые площади",
         retailTitle: "Придорожные торговые и сервисные блоки",
         retailSub: "Площади представлены в соответствии с фактическим планом участка.",
